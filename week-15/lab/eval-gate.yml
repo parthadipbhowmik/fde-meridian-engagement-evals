@@ -22,3 +22,21 @@ jobs:
         run: PYTHONPATH=src python3 -m pytest -q
 # In W17 add a second job that runs:  eval --suite golden --disputes 1-25 --min-pass 0.95
 # including the adversarial cases — that becomes the deploy gate.
+#
+# ── Learner-repo variant ─────────────────────────────────────────────────────
+# If your pipeline lives in YOUR capstone repo (the ik-fde-meridian-engagement
+# clone) instead of platform/agent, adapt the path filter and the module name:
+#
+# on:
+#   pull_request:
+#     paths: ["meridian-engagement/agent/**"]      # <- your repo's agent folder
+# ...
+#       - name: Run the smoke eval gate (mock brain — no key needed)
+#         working-directory: meridian-engagement/agent
+#         run: |
+#           python -m <your_agent> eval \
+#             --suite smoke --disputes 1-20 --min-pass 0.9 --mock
+#
+# Replace <your_agent> with your package name (and set PYTHONPATH if your
+# layout needs it). The invariants that ARE the lesson: mock brain in CI,
+# threshold 0.9, non-zero exit blocks the merge.

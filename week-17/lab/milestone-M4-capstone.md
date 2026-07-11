@@ -6,6 +6,10 @@
 **Stack note:** the eval gate runs on the **mock brain in CI, always** ($0, deterministic);
 Promptfoo's LLM-graded asserts run on Bedrock Claude **or** a local model (ollama) on the
 $0 path. **Nothing in the floor requires a cloud key.**
+**Start here:** clone the learner repo — https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement —
+then `make verify` (environment sanity) and `make golden` (the full 150-case gate, mock, $0).
+The incident drill re-runs at home in deterministic mode:
+`python3 lab/incident_drill.py --inject-at 30 --rollback-at 75 --requests 100 --fast`.
 
 ---
 
@@ -31,8 +35,8 @@ deliberately deferred. The history is part of the grade.
 ## The floor (everyone passes this) — Operator tier
 
 **The deploy gate (the contract, executable)**
-- [ ] `meridian-agent eval --suite golden --disputes all --min-pass 0.95 --mock` exits 0,
-      run output committed (`prove/gate-run.txt`)
+- [ ] `meridian-agent eval --suite golden --min-pass 0.95 --mock` exits 0 (all 150 cases,
+      per-category breakdown), run output committed (`prove/gate-run.txt`)
 - [ ] ≥2 adversarial cases present and passing, traceable to the W16 incidents (the
       poisoned/injected document; the uncited Reg E deadline claim) — named `ADV-*`
 - [ ] The gate wired as a required CI check (workflow file in the repo; a screenshot of a

@@ -27,8 +27,12 @@ python3 -c "import boto3; print(boto3.client('sts').get_caller_identity()['Arn']
 python3 demo1_primitives.py --mock    # rehearsal — should end "final agent: Evidence"
 curl -s -H "Authorization: Bearer $(grep MERIDIAN_API_KEY .env | cut -d= -f2)" \
   https://ik-fde-casestudy-bank.vercel.app/api/v1/me   # expect your analyst JSON
-cd deploy && ./deploy.sh              # pre-deploy the Lambda; live-run only invoke.sh in class
+cd deploy && ./deploy.sh              # stage the FALLBACK copy (see ops decision below)
 ```
+
+**Deploy ops decision: LIVE deploy at 3:00 on camera; a pre-deployed copy from
+T-30 is the fallback if the live deploy wobbles.** (`deploy.sh` re-run updates
+the same function, so the live run at 3:00 is safe on top of the fallback.)
 
 Facts to know cold:
 - **Models:** Haiku 4.5 (`MODEL_FAST`) for Triage/Evidence, Sonnet 4.5
@@ -92,9 +96,12 @@ Real captured output: [`logs/demo3.txt`](logs/demo3.txt).
 
 ## 4. Demo 4 — deploy the circle (`deploy/`)
 
+**Deploy ops decision: LIVE deploy at 3:00 on camera; a pre-deployed copy from
+T-30 is the fallback if the live deploy wobbles.**
+
 ```bash
 cd deploy
-./deploy.sh        # pre-run before class (IAM role + Lambda + Function URL)
+./deploy.sh        # LIVE at 3:00, on camera (fallback copy already staged at T-30)
 ./invoke.sh 29     # LIVE in class: the deployed agent works dispute 29
 ./teardown.sh      # LIVE, on camera — idle deployments are silent burn
 ```

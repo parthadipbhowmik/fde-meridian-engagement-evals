@@ -40,11 +40,11 @@ Read that again, because it is the week's actual assignment. The CIO is not aski
 3. **The write-back.** The agent's recommendation lands in the Ops Console as a ticket, under a scoped API key, with an idempotency key, leaving an audit row. The complete circle. This is the CIO's board artifact.
 4. **The gate.** A 20-case smoke eval wired into CI. Merge blocked below 0.90. "It works" is a green gate, not a feeling.
 
-What it does not mean: shipping to Tom's live queue and auto-resolving disputes. The Head of Ops's condition from Week 13 stands — *the boring 80% automated, the hard 20% in front of a human with the evidence already gathered.* Every human-handoff your agent makes this week is you keeping that promise.
+What it does not mean: shipping to the pilot user's live queue and auto-resolving disputes. The Head of Ops's condition from Week 13 stands — *the boring 80% automated, the hard 20% in front of a human with the evidence already gathered.* Every human-handoff your agent makes this week is you keeping that promise.
 
 ## One more thing
 
-The Head of Ops has assigned his senior analyst — the one whose spreadsheet you discovered in Week 13 — as the **pilot user**. He'll be watching what your agent puts in his queue. He is the most important audience you have; more important, this month, than the board. The CIO renews on the board's enthusiasm. The Head of Ops renews on Tom's verdict.
+The Head of Ops has assigned his senior analyst — the one whose spreadsheet you discovered in Week 13 — as the **pilot user**. He'll be watching what your agent puts in his queue. He is the most important audience you have; more important, this month, than the board. The CIO renews on the board's enthusiasm. The Head of Ops renews on the pilot user's verdict.
 
 You have the sandbox, the SoW, and a signed reason to build. Go make the console show something.
 

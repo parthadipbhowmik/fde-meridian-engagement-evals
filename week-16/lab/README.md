@@ -4,8 +4,14 @@
 **Marquee demo:** `mcp_demo.py` (in this folder) — a self-contained, runnable MCP server with
 per-user scope enforcement and an append-only audit log, proven by the two-analyst test.
 
-> Story: last week's pilot user said *"articulate and useless — it can't see our systems or
-> who's asking."* Today you give the agent senses (the MCP door) and a badge (identity + RBAC).
+> Story: last week's pilot user said *"articulate and useless — it can't see our tickets, it
+> can't see the core system, and it has no idea who's asking."* Today you give the agent
+> senses (the MCP door) and a badge (identity + RBAC).
+
+**How this lab works:** in class you *watch* the instructor build the door up on screen and
+answer predict-then-verify drills — there is **no code-along**. You build it yourself at
+home, in the **learner repo**: https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement
+— clone → `make verify` → run `week-16/lab/mcp_demo.py` → extend it into your M3 there.
 
 ---
 
@@ -13,13 +19,32 @@ per-user scope enforcement and an append-only audit log, proven by the two-analy
 
 ```bash
 cd course/week-16/lab
-python3 mcp_demo.py            # the two-analyst test, end to end
-echo "exit code: $?"           # 0 = scope holds
+python3 mcp_demo.py            # four proofs, end to end
+echo "exit code: $?"           # 0 = everything holds
 ```
-Same question (`lookup_dispute(4417)`), two identities → **Analyst A (type_a) is allowed,
-Analyst B (type_b) is denied**, and both calls land in the audit log. That is the M3
-acceptance criterion in miniature. Read `mcp_demo.py` — it is ~120 lines and is the spec
-you will re-implement against the live platform.
+Four proofs in one run: the **two-analyst test** (same question, two identities →
+Analyst A (type_a) allowed, Analyst B (type_b) denied, both audited), the **idempotent
+write** (`create_ticket` twice with one key → the original comes back, marked
+`idempotent_replay`), **retry/backoff** against the flaky legacy core (503 on the first
+call), and the **enumeration check** (a nonexistent id denies exactly like an
+out-of-scope id). That is the M3 acceptance criterion in miniature. Read `mcp_demo.py` —
+it is the spec you will re-implement against the live platform.
+
+**LIVE mode (what the instructor runs at ~2:55):** the *same* governed door against the
+deployed platform, with two real scoped analyst keys:
+
+```bash
+export MERIDIAN_KEY_A="mrdn_…"   # a type_a-scoped analyst key
+export MERIDIAN_KEY_B="mrdn_…"   # a type_b-scoped analyst key
+python3 mcp_demo.py --live       # defaults to dispute 29
+```
+200 vs 403 from the real `/api/v1`, a **real** ticket written on dispute 29 (subject
+prefix "Governed-door recommendation"), the `Idempotency-Key` replay proven end to end,
+and the platform's own audit rows via `GET /audit`. A verbatim capture of a real
+`--live` run (2026-07-12, ticket 9000000019) is in `logs/governed_door_live.txt` —
+that is the output shape you should see. Note: the live seed's ids differ from
+the lab narrative — 29 is the seeded Type-A dispute you saw in W15; 4417 lives in the
+offline mock.
 
 **$0 path:** the whole week runs locally — the MCP server + mock backends need no cloud.
 Real-IdP OBO wiring (against your own OIDC provider) is stretch, not floor; the Meridian
@@ -29,53 +54,59 @@ with zero setup. The managed path (AgentCore Gateway/Identity) is described in
 
 ---
 
-## Lab I — the MCP server (0:45–2:00)
+## Lab I — the MCP server (in class 0:45–2:00, watched; built by you at home)
 
 Build **one** MCP server exposing four typed tools over three backends
 (core-banking REST, ServiceNow-style tickets, policy doc store):
 
 | Tool | Notes |
 |---|---|
-| `lookup_dispute(id)` | scope-checked; structured `not_found` error |
-| `fetch_transactions(id)` | scope-checked |
-| `create_ticket(...)` | **idempotency key** — must not double-post on retry |
+| `lookup_dispute(id)` | scope-checked; a nonexistent id denies **exactly like** an out-of-scope id (anti-enumeration), and the denial is audited |
+| `fetch_transactions(id)` | scope-checked; rides through the provided `FlakyLegacyCore` (503 first call) with retry/backoff |
+| `create_ticket(...)` | **idempotency key** — the replay returns the *original* ticket, marked `idempotent_replay` |
 | `search_policy(q)` | read-only, unscoped, still audited |
 
-Requirements: typed args, **retry/backoff** on the flaky legacy backend, and **structured
-errors the agent can reason about** (`{"error":"rate_limited","retry_after":2}`), never a raw 500.
-- ✅ **Checkpoints 1–4:** paste each tool returning a typed result + its audit line.
+Requirements: typed args, **retry/backoff** on the flaky legacy backend, **structured
+errors the agent can reason about** (`{"error":"rate_limited","retry_after":2}`, never a
+raw 500), and **an audit row on every access — allowed, denied, or not-found**.
+All four tools are already implemented in `mcp_demo.py` — in class you predict each
+output before the instructor runs it; at home you re-implement them in the learner repo.
 
 Wire the real backends by swapping the in-memory dicts in `mcp_demo.py` for calls to the live
-platform (`platform/agent/db.py` / the `/api/v1` REST API).
+platform (`platform/agent/src/meridian_agent/db.py` / the `/api/v1` REST API) — the file's
+`--live` mode is the worked reference for exactly that swap.
 
 **Principle (W14 made real):** the agent calls only this one governed door. RBAC is enforced
 in the **deterministic** MCP layer (and DB row-level security) — *never* in the LLM/prompt.
 
 ---
 
-## Lab II — identity & RBAC (2:15–3:15)
+## Lab II — identity & RBAC (in class 2:15–3:05, watched)
 
 1. **OAuth2 on-behalf-of (OBO):** the analyst signs in (any OIDC IdP — IAM Identity Center,
-   Entra, Okta); the agent exchanges that token for one scoped to *that* analyst — no
+   Okta, Keycloak); the agent exchanges that token for one scoped to *that* analyst — no
    standing admin access (RFC 8693 token exchange).
 2. **Agent identity:** "who is the agent acting as?" — managed form: AgentCore Identity
    (OAuth token vault); Meridian simulates it with scoped per-analyst API keys.
 3. **Scope enforcement in the MCP layer:** `type_a` → only Type-A records (see `_authorize`).
 4. **Audit:** every call writes `{acting_identity, scope, action, resource, decision}`.
 
-### The two-analyst test (cold-called live)
-Run the identical question under two differently-scoped accounts; verify different,
+### The two-analyst test (the centerpiece — instructor-run, you predict)
+The identical question under two differently-scoped accounts → different,
 correctly-filtered answers **and** matching audit entries:
 ```bash
-python3 mcp_demo.py 4417     # Type-A dispute: A allowed, B denied
+python3 mcp_demo.py 4417       # mock: Type-A dispute — A allowed, B denied
+python3 mcp_demo.py --live     # the same door against production (dispute 29)
 ```
-- ✅ **Checkpoint 5:** paste both responses + both audit entries.
+- ✅ **Drill 5 (predict → verify):** call analyst B's answer in chat before the run; the
+  `RESULT: PASS ✓ scope holds — different answers + matching audit` line settles it. At
+  home: your M3 must produce this line from your own build.
 - **Poll:** *Where should the filter live — agent, MCP, or system of record?* (Answer: all
   three; defense in depth. The prompt is advisory, the MCP scope check and DB RLS are enforced.)
 
 ---
 
-## Lab III — a real integration through the door: Slack (3:00–3:15)
+## Lab III — a real integration through the door: Slack (in class 3:05–3:12, watched)
 
 The pilot user wanted the agent to *do* something when it escalates, not just
 write a row. So wire ONE high-impact, free integration: when the agent hands a
@@ -111,8 +142,8 @@ export SLACK_WEBHOOK_URL="https://hooks.slack.com/services/…"
 python3 slack_integration_demo.py --real     # a real escalation card lands in your channel
 ```
 
-- ✅ **Checkpoint 6 (stretch):** paste the `PROBLEM: … → HANDLED: …` summary, or a
-  screenshot of the escalation card in your own Slack.
+- ✅ **At-home stretch evidence:** the `PROBLEM: … → HANDLED: …` summary from your own
+  run, or a screenshot of the escalation card in your own free Slack workspace.
 
 ---
 
@@ -122,7 +153,13 @@ python3 slack_integration_demo.py --real     # a real escalation card lands in y
 - [ ] **The two-analyst test passes in your own deployment** (different answers + matching audit).
 
 **Stretch:** a third backend; webhook-driven ticket updates; deny-by-default with explicit grants.
-Full graded checklist: `milestone-M3-integration.md` (this folder).
+Full graded checklist: `milestone-M3-integration.md` (this folder). Build it in the learner
+repo: https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement.
 
-> Cliffhanger → W17: overnight, a prompt-injection in a policy doc exfiltrates data and the agent
-> mis-cites a Reg E deadline. Priya: *"Prove this can't happen, or we don't go live."*
+> Cliffhanger → W17: "During user-acceptance testing on staging, a crafted document planted
+> in the policy store injected instructions into the agent. Two failures, one evening:
+> (1) the agent pulled another customer's data into a draft customer email — the output
+> tripwire caught the draft before send; the retrieval layer never flagged it; (2) the agent
+> asserted a confidently wrong Reg E deadline — 45 business days instead of 10 — and no gate
+> flagged it at all. Compliance's memo, forwarded by the CISO: 'Prove this can't happen in
+> production, or we don't go live.'"

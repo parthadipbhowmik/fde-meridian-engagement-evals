@@ -51,6 +51,21 @@ MODEL_SMART=bedrock/converse/us.anthropic.claude-sonnet-4-5-20250929-v1:0
 > `.env` is git-ignored. Never commit a key. AWS credentials live in your shell
 > or `~/.aws`, **not** in this file.
 
+**Secrets management — the part that outlives this exercise.** The `.env` file and
+the Lambda's env var are **rung 1 of the secrets ladder**: acceptable for a pilot
+you tear down the same day, and already one leak away from a git commit. Rung 2 is
+**AWS Secrets Manager or SSM Parameter Store** — the deployed function fetches the
+key at runtime under its IAM role (`secretsmanager:GetSecretValue` on one named
+secret; the boto3 one-liner is in `notebook.ipynb` §6 and in the production note
+inside `deploy/handler.py`), and rotation becomes a schedule instead of a hope.
+Rung 3, on a managed runtime, is the **AgentCore Identity vault** — OAuth tokens,
+the agent acting *as* a user, scoped and audited. Whichever rung you're on, the
+rules don't change: **never in git, never in a slide, rotate on suspicion.** And
+notice the worked example you already hold: your per-learner `mrdn_` key. A key
+that is scoped to you and revocable in one call **is** the security model — if it
+leaks, the blast radius is one learner's sandbox scope and the fix is one
+revocation, with every write it ever made attributed to your `learner_id`.
+
 ## Step 2 — Prove it locally in `--mock` first
 
 Always run offline before you touch the cloud. `--mock` uses a deterministic

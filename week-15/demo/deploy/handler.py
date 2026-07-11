@@ -27,6 +27,15 @@ import uuid
 import boto3
 
 BASE_URL = os.environ["MERIDIAN_BASE_URL"]
+# PRODUCTION NOTE (secrets management — W15 learning objective): an env var is
+# rung 1 of the secrets ladder — fine for this pilot, but in production this
+# line becomes a runtime fetch under the function's IAM role, e.g.:
+#     boto3.client("secretsmanager").get_secret_value(
+#         SecretId="meridian/agent/api-key")["SecretString"]
+# (or SSM Parameter Store with SecureString; AgentCore Identity vault on the
+# managed runtime). Rules either way: never in git, never in a slide, rotate on
+# suspicion. The mrdn_ key itself IS the security model: per-learner scoped,
+# revocable in one call, attributed on every ticket via learner_id.
 API_KEY = os.environ["MERIDIAN_API_KEY"]
 DEMO_TOKEN = os.environ["DEMO_TOKEN"]  # simple caller auth — W16 makes this real
 MODEL_ID = os.environ.get(

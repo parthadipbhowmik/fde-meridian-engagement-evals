@@ -6,9 +6,15 @@ build — same question, two scoped identities, correctly-filtered different ans
 with matching audit rows.*
 
 Everything in the floor runs **offline with stdlib Python** — extend
-`lab/mcp_demo.py` in your capstone repo. No cloud account, key, or IdP is required to
-pass. (Mock-mode evidence is worth exactly as much as live evidence at the floor, same
-rule as M2.)
+`lab/mcp_demo.py` in your capstone repo, which lives in the learner repo
+(https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement — clone,
+`make verify`, run `week-16/lab/mcp_demo.py`, build M3 there). No cloud account, key, or
+IdP is required to pass. (Mock-mode evidence is worth exactly as much as live evidence at
+the floor, same rule as M2.)
+
+**Leaderboard (W15→W17, $5 total budget, hidden eval):** still running — mid-standings
+were shown in class; integration week is where budgets die (a retry storm without
+idempotency double-spends). Full rules: `../../week-15/lab/leaderboard.md`.
 
 ---
 
@@ -24,8 +30,10 @@ rule as M2.)
 - [ ] **Idempotent writes.** `create_ticket` accepts an idempotency key; the same key
   twice returns the original ticket marked as a replay. Evidence: both responses pasted,
   same `ticket_id`.
-- [ ] **Retry with backoff** against the provided flaky backend; evidence: the retry log
-  lines (attempt → backoff → success).
+- [ ] **Retry with backoff** against the provided flaky backend (`FlakyLegacyCore` in
+  `lab/mcp_demo.py` — 503 on the first call, healthy after); evidence: the retry log
+  lines (attempt → backoff → success), e.g.
+  `attempt 1: 503 legacy core unavailable → backoff 0.05s, retrying`.
 - [ ] **Scope enforced in the deterministic layer.** An `_authorize`-shaped gate that
   (1) writes the audit row for allow AND deny, (2) raises on deny. Prompt-level
   instructions may exist but the grader will test by calling the tool directly —
@@ -45,7 +53,9 @@ rule as M2.)
 - [ ] **Live-platform bridge:** the same four tools backed by the deployed Meridian
   `/api/v1` (your issued `mrdn_…` key) instead of the in-memory dicts — and the
   two-analyst proof shown against production (200 vs `forbidden_scope` 403) with the
-  audit visible via `/api/v1/audit`.
+  audit visible via `/api/v1/audit`. The provided reference is `lab/mcp_demo.py --live`
+  (note the live seed's ids differ from the lab narrative: 29 is the seeded Type-A
+  dispute from W15; 4417 lives in the offline mock).
 - [ ] **Jailbreak demonstration:** a scripted "model" that requests out-of-scope data;
   show the gate refusing + the deny row (notebook §6 shape) in your README.
 - [ ] **Deny-by-default:** invert the gate — nothing is allowed unless a grant exists;
@@ -64,7 +74,7 @@ rule as M2.)
   Gateway (target spec, auth mode, which tools remain hand-built and why) — the
   "managed door" decision defended in ≤1 page.
 - [ ] **OBO with a real IdP:** actual OAuth2 token exchange against any OIDC provider
-  (IAM Identity Center / Entra / Okta / Keycloak), the exchanged token's scope driving
+  (IAM Identity Center / Okta / Keycloak), the exchanged token's scope driving
   `_authorize`.
 - [ ] **Injection containment test:** feed the W15 poisoned chunk (121) through your
   retrieval into a scripted agent and show the layered outcome — quarantined at input,

@@ -3,8 +3,13 @@
 **Milestone produced:** **M2 — Working agent in CI** (graded against `milestone-M2-agent.md`).
 **Format note (this changed):** in class you *watched* the demos — nobody coded along. This
 lab is where you build it yourself, at home, with the same fallbacks the instructor used.
-**You build on:** the demo reference in `../demo/` (runs everywhere with `--mock`), the
-reference agent at `platform/agent` (`meridian_agent`), and the live seeded platform at
+**Start by cloning the learner repo:**
+`https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement` — clone →
+`make verify` → run everything `--mock` tonight for $0 → deploy yourself when ready
+(`DEPLOY_IT_YOURSELF.md`, on your own AWS).
+**You build on:** the demo reference in `../demo/` (in the learner repo: `week-15/demo/`;
+runs everywhere with `--mock`), the reference agent at `platform/agent`
+(`meridian_agent` — `agent/` in the learner repo), and the live seeded platform at
 `https://ik-fde-casestudy-bank.vercel.app` (`/api/v1`, your issued `mrdn_…` key).
 
 > Story: the SoW is signed; the CISO's constraint stands — *synthetic data only until the
@@ -99,7 +104,9 @@ Adapt the same pattern to run YOUR pipeline if you've diverged from the referenc
 ### Task 6 — cost engineering (paper, 30 min)
 Complete `activity-cost-routing.md` (the class version has the worked answer). Commit
 your routing table + one paragraph defending it to `DECISIONS.md`. The leaderboard
-($5 total token budget, W15→W17) starts scoring this week — routing *is* your budget.
+starts scoring this week — **full rules in [`leaderboard.md`](leaderboard.md)** (hidden
+30-case eval per milestone, $5 cumulative budget W15→W17 self-reported from trace usage,
+$0 mock division, lower spend breaks ties) — routing *is* your budget.
 
 ---
 
@@ -110,10 +117,13 @@ your routing table + one paragraph defending it to `DECISIONS.md`. The leaderboa
 - **Deploy it:** run `../demo/deploy/deploy.sh` on your own AWS account, `invoke.sh`,
   screenshot the ticket, then **`teardown.sh` and say so** — an un-torn-down deploy is
   an automatic note from the grader (idle burn is a W14 lesson).
-- **AgentCore config (written):** using `../supplementary/agentcore.md`, write the
-  `app.py` entrypoint wrapper + the `agentcore configure/launch` commands you *would*
-  run, and one paragraph on when Meridian graduates from Lambda. (Class IAM can't create
-  AgentCore runtimes — this stretch is graded on the config being launch-ready.)
+- **AgentCore deploy (run it):** run the **verified §4b path** from `../demo/README.md`
+  on your own AWS account — `../demo/deploy/agentcore/` has the ready `app.py` +
+  `requirements.txt`; the sequence is `agentcore configure -dt direct_code_deploy` →
+  `agentcore deploy` → `agentcore invoke '{"dispute_id": 29}'` → `agentcore destroy`
+  (**no container, no CodeBuild/ECR** — this exact agent deployed live on 2026-07-12;
+  verbatim proof log: `../demo/logs/deploy_agentcore.txt`). Submit the invoke output +
+  the destroy line, and one paragraph on when Meridian graduates from Lambda.
 
 ## Definition of done (M2 floor)
 

@@ -42,8 +42,8 @@ API layer (said in the W13 observe block; nobody remembers — that's the point)
   "input fires only in mock / is redundant live" — that's an architecture-level read.
 - **Ending: human review.** The dispute is fraud-class with money moving; the Head of
   Ops's W13 condition (humans confirm money) is encoded in the policy agent's
-  instructions. Anyone answering "auto-resolve" gets the loss-report line from Tom's
-  video later — let the video do the correcting.
+  instructions. Anyone answering "auto-resolve" gets the loss-report line from the
+  pilot user's video later — let the video do the correcting.
 - Score predictions at 1:38 (after the run), by name, on **reasoning** not luck.
   One sentence each: "what in the architecture told you that?"
 

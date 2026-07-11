@@ -18,6 +18,12 @@ lands in the Meridian product. You watched the instructor do all of this in the 
 (`course/week-15/demo/`); now it's yours, in your capstone repo under
 `meridian-engagement/agent/`.
 
+**Your starting point is the learner repo:**
+`https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement` —
+**clone → `make verify` → run `--mock` tonight → deploy yourself
+(`DEPLOY_IT_YOURSELF.md`)**. Everything in it runs `--mock` for $0; deploying to your
+own AWS is the stretch, never the floor.
+
 Two design promises from earlier weeks are graded here, by name:
 - the Head of Ops (W13): *automate the boring 80%, put the hard 20% in front of a human
   with the evidence gathered* → your human-handoff path is mandatory, not stretch.
@@ -81,13 +87,17 @@ and anything you deliberately deferred. The history is part of the grade.
 - [ ] **Deployed circle:** `deploy.sh` on your own AWS account → `invoke.sh` →
       Ops Console screenshot → **teardown.sh, stated explicitly in the submission**
       (an un-torn-down deploy costs the tier)
-- [ ] **AgentCore launch plan:** `app.py` entrypoint wrapper + the exact
-      `agentcore configure/launch` commands + one paragraph on Meridian's
-      Lambda→AgentCore graduation trigger (per `supplementary/agentcore.md`)
+- [ ] **AgentCore deploy (verified path, run on your own account):** run
+      `demo/README.md` §4b — `agentcore configure -dt direct_code_deploy` →
+      `agentcore deploy` → `agentcore invoke '{"dispute_id": 29}'` →
+      `agentcore destroy` (no container/CodeBuild/ECR; the reference proof log is
+      `demo/logs/deploy_agentcore.txt`) — submit invoke output + destroy line + one
+      paragraph on Meridian's Lambda→AgentCore graduation trigger
 - [ ] **Guardrail depth:** a third guardrail with a written failure-mode analysis
       (trigger → action → prevented event), e.g. the deadline-table check
-- [ ] **Leaderboard entry:** hidden-eval submission inside the $5 budget with your
-      routing defense attached
+- [ ] **Leaderboard entry:** hidden-eval submission inside the $5 cumulative budget
+      with your routing defense attached — full rules, reporting format, and the $0
+      mock division: `leaderboard.md` (this folder)
 
 ---
 

@@ -20,7 +20,7 @@ Each of the 4 named students (assigned at the break) ports ONE stage in one line
 | Stage | STAYS (the harness) | CHANGES (the domain nouns) |
 |---|---|---|
 | **Triage** | an agent classifies the case type + urgency from a legal clock; cheap model; explicit handoff out | dispute→claim · Type A/B→auto/property/fast-track · Reg E 10-day→prompt-payment 10/30-day statute |
-| **Evidence** | an agent fans out over source systems via tools; "≥N systems touched" check; cheap model | card_network/core_banking/crm → policy admin system, photo store (EXIF), claims history, police-report API |
+| **Evidence** | an agent fans out over source systems via tools; "≥N systems touched" check; cheap model | core_banking/servicenow/sharepoint (the trio demo 2 prints) → policy admin system, photo store (EXIF), claims history, police-report API |
 | **Policy** | RAG over a governed KB; **citation-or-block output guardrail**; smart model on the money step; human-handoff on low confidence | Reg E KB→coverage clauses + state statute table · provisional credit→fast-track payout |
 | **Input guardrail** | quarantine attacker-influenceable text before context | poisoned policy chunk→claimant free-text + doctored photo metadata |
 | **Write-back** | idempotent write into the client's system of record, scoped key, audit row — **the complete circle** | Meridian ticket→claims-platform intake note |

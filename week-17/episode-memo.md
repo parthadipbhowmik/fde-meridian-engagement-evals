@@ -10,7 +10,7 @@ classification: "Internal — Forgepoint FDE team only"
 
 **FROM:** Sarah Chen, Engagement Lead, Forgepoint AI
 **TO:** Forward-Deployed Engineering team (that's you)
-**RE:** Two incidents during UAT. The go-live decision now runs through compliance. Read both attachments, then read them again.
+**RE:** Two failures during UAT, one evening. The go-live decision now runs through compliance. Read both attachments, then read them again.
 **DATE:** Monday of Week 17
 
 ---
@@ -19,11 +19,11 @@ Team,
 
 The integrated pilot has been in UAT for a week. Two things happened. Neither is fatal. Both are exactly why this week exists.
 
-## Attachment 1 — from compliance (the incident memo)
+## Attachment 1 — compliance's memo, forwarded by the CISO
 
-> "During user-acceptance testing, a crafted document in the policy corpus caused a test agent to attempt an out-of-scope customer lookup, and in a separate case the assistant asserted an **incorrect Regulation E deadline** — confidently, without citation. Both were caught by controls. That is not the point. The point is the question my regulator will ask me: *how do you know it cannot happen again?* Until Forgepoint can answer that with evidence I can re-run myself — not a slide, not a promise — there is no go-live."
+> "During user-acceptance testing on staging, a crafted document planted in the policy store injected instructions into the agent. Two failures, one evening. One: the agent pulled another customer's data into a draft customer email — the output tripwire caught the draft before send; the retrieval layer never flagged it. Two: the agent asserted a confidently wrong Reg E deadline — **45 business days instead of 10** — and no gate flagged it at all. The question my regulator will ask me is: *how do you know it cannot happen again?* Until Forgepoint can answer that with evidence I can re-run myself — not a slide, not a promise — **prove this can't happen in production, or we don't go live.**"
 
-Read the last sentence again. **Evidence I can re-run myself.** That is a technical specification, and it is the most reasonable thing a bank's compliance officer has ever asked a vendor for. This week you build it: the eval suite where both UAT incidents live forever as adversarial test cases, wired as a deploy gate the bank's own team can press.
+Compliance wrote that; the CISO forwarded it with a one-word cover note: *"Concur."* Read it again. **Evidence I can re-run myself.** That is a technical specification, and it is the most reasonable thing a bank's compliance officer has ever asked a vendor for. This week you build it: the eval suite where both UAT failures live forever as adversarial test cases, wired as a deploy gate the bank's own team can press.
 
 ## Attachment 2 — from the CIO (your sponsor)
 
@@ -31,7 +31,7 @@ Read the last sentence again. **Evidence I can re-run myself.** That is a techni
 
 ## What "prove and hand over" means this week
 
-1. **The eval suite as the contract.** The acceptance criteria you wrote into the SoW in Week 14 — *agent-caused Reg E breaches = 0* above all — become an executable gate: golden cases plus the two UAT incidents as permanent adversarial cases. Two graders (the execution-graded golden gate and Promptfoo), both green, or nothing ships.
+1. **The eval suite as the contract.** The acceptance criteria you wrote into the SoW in Week 14 — *agent-caused Reg E breaches = 0* above all — become an executable gate: the 150-case golden suite (118 cases pulled from the live platform + 32 authored edge/adversarial cases, both UAT failures among them, permanently). The gate passes only at ≥95% **and** zero adversarial failures — one live injection hole blocks the release regardless of the average. Two graders (the execution-graded golden gate and Promptfoo), both green, or nothing ships.
 2. **Dashboards the client reads.** Quality, latency, cost-per-resolution — with the SLO lines you committed in M0 drawn on them. The Head of Ops's analysts should see the agent the way they see any other system they trust: on a screen, with numbers.
 3. **The incident drill.** Mid-class, something will break on staging. You will detect it on the dashboard, find the offending trace, decide rollback-or-hotfix, and write the RCA. The client's team watches — because next quarter, this drill is theirs to run.
 4. **The handover pack.** Runbook, RCA archive, escalation map, the eval gate in the client's CI, the steering-committee deck. The test of done: Meridian's engineer resolves a staged incident with the runbook alone, and the gate stays green on a release you never saw.
