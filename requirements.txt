@@ -1,0 +1,10 @@
+# Floor: everything runs in --mock with just these.
+boto3
+pytest
+jupyter
+# Live Bedrock path (week 15+): the Agents SDK + the LiteLLM bridge.
+openai-agents
+litellm
+# Optional week-15 extras
+strands-agents
+bedrock-agentcore-starter-toolkit
