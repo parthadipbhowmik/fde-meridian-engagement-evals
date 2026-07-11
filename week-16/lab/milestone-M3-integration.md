@@ -1,5 +1,10 @@
 # Milestone M3 — Integrated & Access-Controlled (graded checklist)
 
+*(Plain-words key for every term used below: see the top of `README.md` in this folder —
+idempotent = safe to retry; RBAC = access rules by role; OBO = the agent borrows the
+signed-in analyst's permissions; IdP = the company's login system; webhook = the other
+system calls you; enumeration = probing ids to learn which exist.)*
+
 **Due:** before Week 17 class. **Builds on:** M2 (your agent pipeline in CI).
 **The acceptance criterion, in one sentence:** *the two-analyst test passes in YOUR
 build — same question, two scoped identities, correctly-filtered different answers,
@@ -73,9 +78,9 @@ idempotency double-spends). Full rules: `../../week-15/lab/leaderboard.md`.
 - [ ] **AgentCore Gateway plan:** a written config mapping your OpenAPI/tool surface to
   Gateway (target spec, auth mode, which tools remain hand-built and why) — the
   "managed door" decision defended in ≤1 page.
-- [ ] **OBO with a real IdP:** actual OAuth2 token exchange against any OIDC provider
-  (IAM Identity Center / Okta / Keycloak), the exchanged token's scope driving
-  `_authorize`.
+- [ ] **OBO with a real IdP:** the real borrow — an actual OAuth2 token exchange against
+  any OIDC login system (IAM Identity Center / Okta / Keycloak), the exchanged token's
+  scope driving `_authorize`.
 - [ ] **Injection containment test:** feed the W15 poisoned chunk (121) through your
   retrieval into a scripted agent and show the layered outcome — quarantined at input,
   AND out-of-scope fetch refused at the gate if the quarantine is bypassed.

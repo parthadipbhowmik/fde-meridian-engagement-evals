@@ -12,7 +12,7 @@ post-deploy card. Everything runs from `course/week-15/demo/`.
 ## Deploy
 - [ ] `cd deploy && ./deploy.sh` prints `DEPLOYED.` with a URL + token
 - [ ] no `ResourceConflictException` (if seen: wait, re-run — it self-resolves)
-- [ ] no lingering `AssumeRole` error (if seen: IAM propagation — re-run once)
+- [ ] no lingering `AssumeRole` error (if seen: AWS's permission system (IAM) is still propagating the new role — re-run once)
 
 ## Verify (the circle closes from YOUR deployment)
 - [ ] `./invoke.sh 29` returns JSON with a real `ticket_id`

@@ -3,7 +3,8 @@
 **Capstone:** The Meridian Engagement Dossier · **Milestone 4 of 4 (+2 extensions)**
 **Due:** before Week 18
 **Effort:** ~5–7 hours
-**Stack note:** the eval gate runs on the **mock brain in CI, always** ($0, deterministic);
+**Stack note:** the eval gate runs on the **mock brain in CI, always** (CI = continuous
+integration — the automated tests that must pass before new code ships; $0, deterministic);
 Promptfoo's LLM-graded asserts run on Bedrock Claude **or** a local model (ollama) on the
 $0 path. **Nothing in the floor requires a cloud key.**
 **Start here:** clone the learner repo — https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement —
@@ -22,8 +23,9 @@ team runs it after you roll off. Everything lands in your capstone repo under
 `meridian-engagement/prove/`.
 
 Two promises from earlier weeks are graded here, by name:
-- the SoW (W14): *agent-caused Reg E breaches = 0* → an eval row, green, on golden **and**
-  adversarial cases — not a paragraph.
+- the SoW (the statement of work, W14): *agent-caused Reg E breaches = 0* — Reg E being the
+  US rule that gives a bank 10 business days on a disputed charge → an eval row, green, on
+  golden (known-right-answer) **and** adversarial (designed-to-trick) cases — not a paragraph.
 - the CIO (W17 memo): *"my team runs this after your people roll off"* → the handover pack,
   usable by someone who never met you.
 
@@ -52,11 +54,14 @@ deliberately deferred. The history is part of the grade.
 
 **Observability**
 - [ ] A dashboard artifact (screenshot, notebook cell output, or Grafana export) showing
-      the three numbers from real traces: eval-pass / latency p50+p95 / cost per resolution
-- [ ] The SLO stated on it, with its M0 origin cited (which success criterion it encodes)
+      the three numbers from real traces: eval-pass / latency p50+p95 (p95 = the time the
+      slowest 1-in-20 requests takes) / cost per resolution
+- [ ] The SLO stated on it — the promise of how well the system runs (here: ≥95% of checks
+      pass) — with its M0 origin cited (which success criterion it encodes)
 
 **The incident (operated, not just survived)**
-- [ ] An RCA (≤1 page, the notebook §7 skeleton) for the class incident drill **or** a
+- [ ] An RCA — the written story of what broke, how you found it, and what changes —
+      (≤1 page, the notebook §7 skeleton) for the class incident drill **or** a
       self-staged failure — must include the *new eval case* the incident spawned
 - [ ] A runbook with ≥3 failure modes: symptom → dashboard signal → decision → command
       (rollback path mandatory)

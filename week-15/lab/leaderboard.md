@@ -10,7 +10,7 @@ spend. Routing is your first lever.
 1. **The hidden eval.** A **held-out 30-case variant of the W17 golden suite** that the
    instructor runs against each submitted milestone repo. You never see these cases —
    that's the point: you can't overfit to the exam, you can only build the harness well
-   (guardrails, routing, grounding). Your published smoke suite (20 cases, the CI gate)
+   (guardrails, routing, grounding). Your published smoke suite (20 cases, the gate in CI — the automated checks on every code change)
    is your proxy signal.
 2. **The budget: $5 cumulative token spend, W15 → W17.** Every live-model token you burn
    across the three milestone weeks counts against the same $5. Spend is

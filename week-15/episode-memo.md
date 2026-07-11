@@ -10,14 +10,18 @@ classification: "Internal — Forgepoint FDE team only"
 
 **FROM:** Sarah Chen, Engagement Lead, Forgepoint AI
 **TO:** Forward-Deployed Engineering team (that's you)
-**RE:** SoW signed. You may now build — under the constraint. Read the two attachments twice.
+**RE:** SoW (statement of work) signed. You may now build — under the constraint. Read the two attachments twice.
 **DATE:** Monday of Week 15
 
 ---
 
 Team,
 
-Procurement signed Friday at 4:55pm. Fixed-price floor, outcome bonus on disputes resolved inside the Reg E clock — the structure you defended in the interrogation. Congratulations, briefly. The paper you wrote last week is now the build plan you are graded against: the acceptance criteria in that SoW are no longer prose, they are the eval thresholds your agent has to clear. You wrote your own exam. This week you sit it.
+First, for anyone who joined this engagement this week — the whole problem, in plain words, because I need every engineer able to say it cold:
+
+> Meridian is a mid-size US bank. When a customer disputes a card charge — "I didn't buy this" — US consumer law (Regulation E, "Reg E") starts a clock: the bank has 10 business days to investigate and, for most fraud-type disputes, put the money back provisionally while it digs. Meridian is failing that clock on 12.8% of disputes. Every miss is a regulatory fine waiting to happen and a customer left without their money. The facts an analyst needs are scattered across five systems, so each dispute is an hour of copy-paste detective work. We are the vendor's forward-deployed engineers: we build an AI agent that does the detective work — reads the dispute, gathers evidence, applies the law's rules with citations, and writes its recommendation back into the bank's own dispute screen — with a human approving anything that moves money.
+
+Now the news. Procurement signed Friday at 4:55pm. Fixed-price floor, outcome bonus on disputes resolved inside the Reg E clock — the structure you defended in the interrogation. Congratulations, briefly. The paper you wrote last week — the SoW, the statement of work — is now the build plan you are graded against: the acceptance criteria in that contract are no longer prose, they are the eval thresholds your agent has to clear. You wrote your own exam. This week you sit it.
 
 Two messages came in over the weekend that define your week. I'm pasting the operative lines.
 
@@ -31,14 +35,14 @@ This is not the setback it sounds like. You designed for it — the whole point 
 
 > "Board meets in three weeks. I have told them we are past slideware. What I need from Forgepoint's next session: something real, running, **in our console** — not a notebook on your laptop, not a video. If a dispute recommendation shows up in my ops team's own queue, produced by your system, end to end, I can defend this program. If what I see is another demo environment, I cannot."
 
-Read that again, because it is the week's actual assignment. The CIO is not asking whether the model is smart. She is asking whether the loop closes: **problem seen in her product → solution lands in her product.** A recommendation appearing as a ticket in the Meridian Ops Console — scoped key, audit-logged, idempotent — is worth more to this engagement than ten points of benchmark accuracy, because it is the first thing she can show a board member and say *"this is running in our estate."*
+Read that again, because it is the week's actual assignment. The CIO is not asking whether the model is smart. She is asking whether the loop closes: **problem seen in her product → solution lands in her product.** A recommendation appearing as a ticket in the Meridian Ops Console — scoped key, audit-logged, safe to retry — is worth more to this engagement than ten points of benchmark accuracy, because it is the first thing she can show a board member and say *"this is running in our estate."*
 
 ## What "build" means this week (and what it does not)
 
 1. **The pipeline, on durable primitives.** Triage → Evidence → Policy, as agents with explicit handoffs, on the Agents SDK. The model layer runs on the bank's cloud (Bedrock — Claude Haiku for volume, Sonnet for the money step). The reasons are in your own W14 stack matrix.
 2. **The two controls you promised.** In the interrogation you told the CISO's team that poisoned documents get quarantined before context, and that no money-moving claim ships without a citation. This week those stop being answers and become code that visibly fires.
-3. **The write-back.** The agent's recommendation lands in the Ops Console as a ticket, under a scoped API key, with an idempotency key, leaving an audit row. The complete circle. This is the CIO's board artifact.
-4. **The gate.** A 20-case smoke eval wired into CI. Merge blocked below 0.90. "It works" is a green gate, not a feeling.
+3. **The write-back.** The agent's recommendation lands in the Ops Console as a ticket, under a scoped API key, safe to retry (an idempotency key means the same request twice creates ONE ticket, not two), leaving an audit row. The complete circle. This is the CIO's board artifact.
+4. **The gate.** A 20-case smoke eval wired into CI — the automated checks that run on every code change. Merge blocked below 0.90. "It works" is a green gate, not a feeling.
 
 What it does not mean: shipping to the pilot user's live queue and auto-resolving disputes. The Head of Ops's condition from Week 13 stands — *the boring 80% automated, the hard 20% in front of a human with the evidence already gathered.* Every human-handoff your agent makes this week is you keeping that promise.
 

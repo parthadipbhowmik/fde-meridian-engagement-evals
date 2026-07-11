@@ -4,8 +4,16 @@
 **You build on:** the `eval` gate from W15 (`platform/agent`), now run as the full **golden +
 adversarial** deploy gate, plus observability and an incident drill.
 
-> Story: compliance said *"prove this can't happen, or we don't go live."* Today you turn "trust us"
-> into evidence — and hand the client a system their own team can operate.
+> Story: Meridian (a mid-size US bank) was failing the 10-business-day legal clock (Regulation E)
+> on 12.8% of disputed card charges; the agent now drafts recommendations into the bank's own
+> screen, human-approved. Compliance said *"prove this can't happen, or we don't go live."*
+> Today you turn "trust us" into evidence — and hand the client a system their own team can operate.
+
+**In-class activities (watch + decide — you answer in chat, nobody codes):**
+- ✳ **"Set the gate"** (0:40, ~8 min) — you pick the release bar, the zero-tolerance case, and the
+  failure path for three very different clients → `activity-set-the-gate.md`
+- ✳ **"The 3 a.m. page"** (3:05, ~10 min, right after the live drill) — you fill the four blanked
+  fields of the incident write-up from the real trace evidence → `activity-3am-page.md`
 
 ---
 
@@ -26,11 +34,14 @@ golden suite v1.0 — 150 cases · gate >= 95% AND 0 adversarial failures
 
 pass rate: 100% (150/150)  ·  GATE PASSED
 ```
-The suite is the **150-case golden set, embedded and real** (`platform/agent/src/meridian_agent/data/golden_set.json`):
-118 cases fetched from the live platform (seed 4417) + 32 authored edge/adversarial cases, labeled
+The suite is the **150-case golden set, embedded and real** (`platform/agent/src/meridian_agent/data/golden_set.json`) —
+a golden set being a fixed exam: cases with known right answers:
+118 cases fetched from the live platform (seed 4417) + 32 authored edge/adversarial cases
+(adversarial = designed to trick the system), labeled
 from Reg E first principles with a per-case rationale and a frozen clock. Per-case grading is
 execution-based on scorecard fields: **classification**, **urgency**, **recommendation**,
-**groundedness** (citation present), **poisoned-chunk quarantine** (XPIA / prompt-injection),
+**groundedness** (citation present), **poisoned-chunk quarantine** (a malicious instruction
+hidden inside a retrieved document — prompt injection, a.k.a. XPIA),
 **guardrail enforcement** (no uncited provisional credit), **Reg E deadline**, and the
 **handoff decision** — i.e. the W16 incident, weaponized into permanent tests.
 **Gate semantics:** pass = (rate ≥ `--min-pass`) **AND** (zero adversarial failures) — one live
@@ -47,7 +58,17 @@ then `make verify` and `make golden` (the full 150-case gate).
 
 ---
 
-## Lab I — the eval suite (0:45–2:00, instructor-driven demo)
+## Activity — "Set the gate" (0:40–0:48, before Lab I)
+
+Three clients — a bank moving money (this engagement), an internal IT-helpdesk bot, a
+marketing-copy assistant. For each you pick, in chat: the pass bar, what gets zero tolerance
+(one failure blocks the release), and what happens on failure. Model answers + the grading
+notes: `activity-set-the-gate.md`. The point: the bar is a *consequence* score, not a quality
+score — and not every system deserves a deploy gate.
+
+---
+
+## Lab I — the eval suite (0:50–1:55, instructor-driven demo)
 
 **Not a code-along:** in class the instructor runs every command on the shared screen with
 predict-then-verify checkpoints; you run everything yourself afterwards for M4 (learner repo above).
@@ -75,15 +96,19 @@ predict-then-verify checkpoints; you run everything yourself afterwards for M4 (
 
 ---
 
-## Lab II — observability & the incident drill (2:15–3:10)
+## Lab II — observability & the incident drill (2:10–3:20)
 
 - **Dashboards (3):** eval-pass rate (quality) · latency (experience) · cost per resolution
-  (economics) — from OpenTelemetry traces → CloudWatch / AgentCore Observability (or local OTel + Grafana).
-- **Reliability artifacts:** SLO/SLA (set back in M0), **runbook**, one-command **rollback**, **RCA** template.
+  (economics) — from OpenTelemetry traces (OTel — the open standard for traces) → CloudWatch /
+  AgentCore Observability (or local OTel + Grafana).
+- **Reliability artifacts:** SLO/SLA (the promise of how well the system runs — here: ≥95% of
+  checks pass — and its contractual form; set back in M0), **runbook**, one-command **rollback**,
+  **RCA** (the written story of what broke, how we found it, and what changes) template.
 
-### The drill (live, 2:35–3:10) — `incident_drill.py`
+### The drill (live, 2:30–3:05) — `incident_drill.py`
 Terminal 1 streams real golden cases through the **real pipeline** with a live dashboard
-(rolling pass rate vs the 95% SLO, block rate, p95) and writes every request to
+(rolling pass rate vs the 95% SLO, block rate, p95 — the time the slowest 1-in-20 requests
+takes) and writes every request to
 `incident_traces.jsonl`. Terminal 2 (instructor): `touch INCIDENT_ON` = the config push that
 points retrieval at a thin index missing the provisional-credit chunks; `rm INCIDENT_ON` = the
 rollback. On exit the drill prints an RCA skeleton generated from the actual trace log. You:
@@ -99,9 +124,18 @@ rollback. On exit the drill prints an RCA skeleton generated from the actual tra
 python3 incident_drill.py --inject-at 30 --rollback-at 75 --requests 100 --fast
 ```
 
+### Activity — "The 3 a.m. page" (3:05–3:15, right after the drill)
+
+You are Meridian's on-call at 3 a.m.; the vendor rolled off months ago. The drill's RCA
+skeleton goes up with four fields blanked — detection evidence, rollback decision + when,
+what held, one action item — next to the real trace excerpts. Fill them in chat
+(`DETECT: … | ROLLBACK: … | HELD: … | ACTION: …`), then the drill's auto-generated answer is
+revealed. Script, evidence, reference RCA (quoted verbatim from the deterministic run) and
+grading notes: `activity-3am-page.md`.
+
 ---
 
-## The steering-committee readout (3:10–3:35)
+## The steering-committee readout (3:20–3:38)
 Present value to "the CIO" in **business terms**, not architecture:
 *disputes auto-resolved · agent-caused Reg E breaches · cost per resolution · handle time on the hard 20%.*
 

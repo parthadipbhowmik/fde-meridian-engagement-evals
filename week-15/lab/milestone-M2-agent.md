@@ -1,5 +1,8 @@
 # Milestone M2 — Working Agent in CI
 
+*(CI = continuous integration — the automated checks that run on every code change; your
+eval gate runs there and blocks the merge when it fails.)*
+
 **Capstone:** The Meridian Engagement Dossier · **Milestone 2 of 4 (+2 extensions)**
 **Due:** before Week 16
 **Effort:** ~4–6 hours
@@ -113,7 +116,7 @@ floor + 2 Builder boxes = Builder; Builder + 2 Architect boxes = Architect.
 | M2 artifact | Becomes, later |
 |---|---|
 | The two guardrails | W16's prompt-injection incident is survived (or not) by these |
-| Scoped-key write path + audit rows | W16 RBAC/identity: the same seam gets OBO + RLS |
+| Scoped-key write path + audit rows | W16 identity: the same seam gets access rules by role (RBAC), the agent borrowing the signed-in analyst's permissions (OBO), and row-level security (RLS) |
 | Smoke eval gate | W17's 150-case golden set + adversarial deploy gate |
 | Routing table + $ discipline | W17 cost review at handover; leaderboard standing |
 | Trace evidence | W17 observability + the incident post-mortem |

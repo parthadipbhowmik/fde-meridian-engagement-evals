@@ -16,11 +16,11 @@ Triage (Haiku 4.5) ──handoff──▶ Evidence (Haiku 4.5) ──handoff─�
                                                                     │  poisoned policy chunks
                                                                     └─ output guardrail: money claims
                                                                        must cite [chunk NN]
-                                        then: create_ticket → the live Ops Console (idempotent)
+                                        then: create_ticket → the live Ops Console (idempotent = safe to retry)
 ```
 
 Context the class already has: dispute 29 is Type A (fraud-class), its Reg E clock is the
-demo's centerpiece, and the platform's policy KB **also** filters poisoned chunks at the
+demo's centerpiece, and the platform's policy knowledge base (KB) **also** filters poisoned chunks at the
 API layer (said in the W13 observe block; nobody remembers — that's the point).
 
 ## The three predictions (verbatim on slide)

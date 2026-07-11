@@ -18,8 +18,9 @@ agent really runs on Bedrock and really writes to the live platform.
 ## Prerequisites
 
 - **An AWS account with credentials** exported in your shell (`AWS_ACCESS_KEY_ID`,
-  `AWS_SECRET_ACCESS_KEY`) or configured via `aws configure`. You need permission
-  to create an IAM role and a Lambda function, and to invoke Bedrock.
+  `AWS_SECRET_ACCESS_KEY`) or configured via `aws configure`. You need permission —
+  in AWS's permission system, IAM — to create an IAM role and a Lambda function,
+  and to invoke Bedrock.
 - **Python 3.11+** and the `demo/` folder from this repo.
 - **Your issued `MERIDIAN_API_KEY`** (a `mrdn_…` key — the instructor mints one
   per learner). This scopes what your agent can read/write in the platform.
@@ -154,9 +155,9 @@ failure mode and knowing the one-line fix.
 ### 2. The public Function URL returns `{"Message": "Forbidden"}` (403)
 - **Problem:** the URL deploys fine, the resource policy is correct, but every
   `curl` to it returns 403.
-- **Why:** **some organizations block public Lambda Function URLs with a Service
-  Control Policy** (an SCP denying `FunctionUrlAuthType=NONE`). Your account-level
-  policy can't override an org SCP.
+- **Why:** **some organizations block public Lambda Function URLs with a company-wide
+  AWS rule** (a Service Control Policy — an "SCP" — denying `FunctionUrlAuthType=NONE`).
+  Your account-level policy can't override an org-wide SCP.
 - **Fix:** don't fight the org — invoke the function directly with a signed call:
   `aws lambda invoke` (IAM-authenticated). **`invoke.sh` already detects the 403
   and auto-falls back** to a signed invoke, so you get the same result. Lesson:

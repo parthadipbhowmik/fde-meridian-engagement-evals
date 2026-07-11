@@ -1,5 +1,14 @@
 # Week 16 Lab — The Meridian MCP Server + RBAC + the Two-Analyst Test
 
+**Plain-words key (terms used throughout this folder):** *MCP* = a standard plug shape —
+build the tool once, any agent can use it. *RBAC* = access rules by role: who may see
+what. *Idempotent / idempotency key* = safe to retry — the same request twice creates
+ONE ticket, not two. *OBO (on-behalf-of)* = the agent borrows the signed-in analyst's
+permissions, acting on their behalf. *IdP* = the company's login system (Okta, Keycloak,
+AWS's IAM Identity Center). *Webhook* = the other system calls YOU when something
+happens. *Circuit breaker* = stop calling a failing system for a while instead of
+hammering it. *Enumeration* = probing ids one by one to learn which exist.
+
 **Milestone produced:** **M3 — Integrated & access-controlled.**
 **Marquee demo:** `mcp_demo.py` (in this folder) — a self-contained, runnable MCP server with
 per-user scope enforcement and an append-only audit log, proven by the two-analyst test.
@@ -12,6 +21,14 @@ per-user scope enforcement and an append-only audit log, proven by the two-analy
 answer predict-then-verify drills — there is **no code-along**. You build it yourself at
 home, in the **learner repo**: https://github.com/InfinitelyAsymptotic/ik-fde-meridian-engagement
 — clone → `make verify` → run `week-16/lab/mcp_demo.py` → extend it into your M3 there.
+
+**In-class activity scripts (instructor-run, all-cohort, no code):**
+- `activity-scope-matrix.md` — **Design the scope matrix** (~8 min, Block 3): an
+  insurance client, 5 roles × 6 resources; learners fill who-may-see-what in chat;
+  model answer + the two traps.
+- `activity-break-the-door.md` — **Break the door** (~8 min, Block 3): six attack
+  attempts; learners predict stopped-or-not and which layer; the demos in this folder
+  verify every prediction on screen (answer key quotes the exact output lines).
 
 ---
 
@@ -47,14 +64,14 @@ the lab narrative — 29 is the seeded Type-A dispute you saw in W15; 4417 lives
 offline mock.
 
 **$0 path:** the whole week runs locally — the MCP server + mock backends need no cloud.
-Real-IdP OBO wiring (against your own OIDC provider) is stretch, not floor; the Meridian
-platform's scoped per-analyst API keys simulate OBO, and the demo above proves the *logic*
-with zero setup. The managed path (AgentCore Gateway/Identity) is described in
-`../week-15/supplementary/agentcore.md`.
+Real-IdP OBO wiring (the borrow against your own real login system / OIDC provider) is
+stretch, not floor; the Meridian platform's scoped per-analyst API keys simulate the
+borrow, and the demo above proves the *logic* with zero setup. The managed path
+(AgentCore Gateway/Identity) is described in `../week-15/supplementary/agentcore.md`.
 
 ---
 
-## Lab I — the MCP server (in class 0:45–2:00, watched; built by you at home)
+## Lab I — the MCP server (in class 0:45–1:55, watched; built by you at home)
 
 Build **one** MCP server exposing four typed tools over three backends
 (core-banking REST, ServiceNow-style tickets, policy doc store):
@@ -81,11 +98,12 @@ in the **deterministic** MCP layer (and DB row-level security) — *never* in th
 
 ---
 
-## Lab II — identity & RBAC (in class 2:15–3:05, watched)
+## Lab II — identity & RBAC (in class 2:10–3:05, watched)
 
-1. **OAuth2 on-behalf-of (OBO):** the analyst signs in (any OIDC IdP — IAM Identity Center,
-   Okta, Keycloak); the agent exchanges that token for one scoped to *that* analyst — no
-   standing admin access (RFC 8693 token exchange).
+1. **The borrow — OAuth2 on-behalf-of (OBO):** the analyst signs in at the company's
+   login system (any OIDC IdP — IAM Identity Center, Okta, Keycloak); the agent swaps
+   that login token for one scoped to *that* analyst — acting on their behalf, no
+   standing admin access (the token-exchange standard, RFC 8693).
 2. **Agent identity:** "who is the agent acting as?" — managed form: AgentCore Identity
    (OAuth token vault); Meridian simulates it with scoped per-analyst API keys.
 3. **Scope enforcement in the MCP layer:** `type_a` → only Type-A records (see `_authorize`).

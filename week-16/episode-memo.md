@@ -17,6 +17,19 @@ classification: "Internal — Forgepoint FDE team only"
 
 Team,
 
+For the two of you who rotated onto this engagement over the weekend, the whole problem
+in one paragraph — everyone else, it never hurts to reread why we're here. Meridian is a
+mid-size US bank. When a customer disputes a card charge — "I didn't buy this" — US
+consumer law (Regulation E, "Reg E") starts a clock: the bank has 10 business days to
+investigate and, for most fraud-type disputes, put the money back provisionally while it
+digs. Meridian is failing that clock on 12.8% of disputes. Every miss is a regulatory
+fine waiting to happen and a customer left without their money. The facts an analyst
+needs are scattered across five systems, so each dispute is an hour of copy-paste
+detective work. We are the vendor's forward-deployed engineers: last week our agent
+produced good recommendations but couldn't touch the bank's systems; this week the
+bank's security chief lets it in — through ONE guarded doorway, where every request
+carries a named person's permissions and every decision is written down.
+
 Two pieces of news from the weekend.
 
 First: the CIO showed the board a ticket. Your ticket — the recommendation your pipeline
@@ -51,6 +64,11 @@ pasting his conditions verbatim because every one of them is your work plan this
 > different scopes, asking the identical question, receive correctly-filtered different
 > answers — with the audit rows to match. Pass that, and we discuss go-live."
 
+(Translation notes for anyone new to his vocabulary: "prompt injection" = a malicious
+instruction hidden inside a document the model reads; the scope check "in code and in
+the database" = access rules by role — who may see what (RBAC) — enforced in layers no
+one can talk their way past.)
+
 That last paragraph has a name inside our team now — **the two-analyst test** — and it is
 this week's acceptance criterion (M3). It is a *good* test. It is objective, it is
 demonstrable in five minutes, and passing it honestly requires every one of his other
@@ -58,13 +76,15 @@ conditions to be true underneath.
 
 ## What "integrate" means this week
 
-1. **The one governed door.** An MCP server — the open standard your agent, and any
-   future agent, speaks — exposing typed tools over the bank's three systems (core
-   banking, ticketing, policy store). Idempotent writes, retries with backoff, structured
-   errors. The door is boring on purpose.
-2. **Identity.** OAuth2 on-behalf-of: the agent borrows a named analyst's scoped
-   credential per call and gives it back. The platform's per-analyst API keys simulate
-   the exchange exactly, so you can build and prove the logic before any IdP paperwork.
+1. **The one governed door.** An MCP server — MCP is a standard plug shape: build the
+   tool once, any agent can use it — exposing typed tools over the bank's three systems
+   (core banking, ticketing, policy store). Writes safe to retry (the same request twice
+   creates ONE ticket, not two — idempotency), retries with backoff, structured errors.
+   The door is boring on purpose.
+2. **Identity.** The agent borrows a named analyst's permissions per call and gives them
+   back — acting on the analyst's behalf (the OAuth2 "on-behalf-of" pattern). The
+   platform's per-analyst API keys simulate the exchange exactly, so you can build and
+   prove the logic before any paperwork with the bank's login system (their IdP).
 3. **Enforcement in deterministic layers.** The scope check lives in the door's code and
    in the database's row-level security. The prompt may *also* say "only Type-A" — as a
    courtesy, not a control.

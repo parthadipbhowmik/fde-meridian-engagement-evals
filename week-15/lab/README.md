@@ -1,5 +1,7 @@
 # Week 15 Lab — Build the Production Agent + the CI Eval Gate (take-home → M2)
 
+*(CI = continuous integration — the automated checks that run on every code change. "Agent in CI" means: your agent's eval suite runs automatically and blocks a merge when it fails.)*
+
 **Milestone produced:** **M2 — Working agent in CI** (graded against `milestone-M2-agent.md`).
 **Format note (this changed):** in class you *watched* the demos — nobody coded along. This
 lab is where you build it yourself, at home, with the same fallbacks the instructor used.
@@ -34,7 +36,7 @@ python3 demo1_primitives.py               # live Bedrock smoke test
 ```
 
 **The two facts about our Bedrock account** (they will bite you if you skip this):
-1. **Streaming only.** The IAM policy allows `InvokeModelWithResponseStream`, not plain
+1. **Streaming only.** The account's AWS permission policy (IAM) allows `InvokeModelWithResponseStream`, not plain
    `InvokeModel`. Always use `Runner.run_streamed(...)` (Agents SDK) / `streaming=True`
    (Strands) / `converse_stream` (boto3). A non-streamed call = AccessDenied.
 2. **`litellm.modify_params = True`** before any Agents SDK run. Bedrock rejects requests
@@ -75,7 +77,8 @@ Policy with the OpenAI Agents SDK:
 
 ### Task 3 — close the circle
 Your pipeline's recommendation must land as a ticket on the dispute via
-`POST /api/v1/disputes/:id/tickets` with an **Idempotency-Key** header. Verify the replay
+`POST /api/v1/disputes/:id/tickets` with an **Idempotency-Key** header (idempotent = safe
+to retry: the same request twice creates ONE ticket, not two). Verify the replay
 property: run twice with the same key → same `ticket_id`, `idempotent_replay: true`.
 - ✅ **Checkpoint 3:** paste the ticket JSON **and** the replay response.
 - Then open `https://ik-fde-casestudy-bank.vercel.app/disputes/<id>` and look at it.
@@ -136,4 +139,8 @@ $0 mock division, lower spend breaks ties) — routing *is* your budget.
 
 Full graded rubric + tiers: `milestone-M2-agent.md`. In-class activity docs (used at
 home too): `activity-predict-the-pipeline.md`, `activity-guardrail-design.md`,
-`activity-generalization-drill.md`, `activity-cost-routing.md`.
+`activity-generalization-drill.md`, `activity-cost-routing.md`, and the two production
+drills — `activity-read-the-deploy-log.md` (diagnose three real deploy failures from
+their verbatim log lines) and `activity-rollback-call.md` (the 4:55pm Friday decision:
+tear down / disable writes / page a human). Both are worth a re-read before you run
+`DEPLOY_IT_YOURSELF.md` on your own account.

@@ -1,4 +1,4 @@
-# Activity — The Generalization Drill: Port the Pipeline (run at 3:35)
+# Activity — The Generalization Drill: Port the Pipeline (run at 3:34)
 
 **Time:** 7 min directed + 3 min reveal · **Surface:** 4 named students + chat gap-fill.
 **What it teaches:** the week's closing thesis — *the harness is the reusable asset.*
@@ -15,16 +15,16 @@ class already owns the domain, so the drill measures *transfer*, not comprehensi
 Each of the 4 named students (assigned at the break) ports ONE stage in one line:
 **what stays / what changes.** Everyone else fills gaps in chat.
 
-## The model answer (reveal at 3:42)
+## The model answer (reveal at 3:40)
 
 | Stage | STAYS (the harness) | CHANGES (the domain nouns) |
 |---|---|---|
 | **Triage** | an agent classifies the case type + urgency from a legal clock; cheap model; explicit handoff out | dispute→claim · Type A/B→auto/property/fast-track · Reg E 10-day→prompt-payment 10/30-day statute |
 | **Evidence** | an agent fans out over source systems via tools; "≥N systems touched" check; cheap model | core_banking/servicenow/sharepoint (the trio demo 2 prints) → policy admin system, photo store (EXIF), claims history, police-report API |
-| **Policy** | RAG over a governed KB; **citation-or-block output guardrail**; smart model on the money step; human-handoff on low confidence | Reg E KB→coverage clauses + state statute table · provisional credit→fast-track payout |
+| **Policy** | policy search (RAG — retrieve, then answer from what was retrieved) over a governed knowledge base (KB); **citation-or-block output guardrail**; smart model on the money step; human-handoff on low confidence | Reg E KB→coverage clauses + state statute table · provisional credit→fast-track payout |
 | **Input guardrail** | quarantine attacker-influenceable text before context | poisoned policy chunk→claimant free-text + doctored photo metadata |
-| **Write-back** | idempotent write into the client's system of record, scoped key, audit row — **the complete circle** | Meridian ticket→claims-platform intake note |
-| **Eval gate** | golden set + threshold as a CI merge gate; mock brain in CI | 20 seeded disputes→20 seeded claims (incl. adversarial free-text cases) |
+| **Write-back** | idempotent (safe-to-retry: the same request twice creates ONE record, not two) write into the client's system of record, scoped key, audit row — **the complete circle** | Meridian ticket→claims-platform intake note |
+| **Eval gate** | golden set + threshold as a merge gate in CI (the automated checks on every code change); mock brain in CI | 20 seeded disputes→20 seeded claims (incl. adversarial free-text cases) |
 | **Cost routing** | fast model on volume, smart model where money moves; $-per-case budget | same table, new volumes — recompute, don't reuse the numbers |
 
 **The sentence to land (say it, then put it on the slide):**
@@ -41,7 +41,7 @@ Each of the 4 named students (assigned at the break) ports ONE stage in one line
   tool *inventory* is 100% client-specific; that's precisely the W16 integration work.
   Generalization has a boundary, and the boundary is the client's systems.
 - If ahead of schedule, third domain speed-round in chat (60s): hospital
-  prior-authorization. (Clock: payer SLA; money: approved procedure; injection vector:
+  prior-authorization. (Clock: the payer's contractual response deadline (SLA); money: approved procedure; injection vector:
   faxed clinical notes, OCR'd.)
 
 ## At home (feeds the M2 stretch)
