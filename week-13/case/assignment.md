@@ -17,7 +17,7 @@ Read the case (`case.md`) and exhibits (`exhibits.md`) before class. This is an 
 
 The Meridian Ops Console is live. Log in and work it like an analyst before you answer anything.
 
-1. **Log in** to the Meridian Ops Console at **http://localhost:3000** with your assigned analyst credentials (`learner-0XX`). You are seeing the *real* systems-of-record for the engagement, not a mockup.
+1. **Log in** to the Meridian Ops Console at **https://ik-fde-casestudy-bank.vercel.app (or your local run)** with your assigned analyst credentials (`learner-0XX`). You are seeing the *real* systems-of-record for the engagement, not a mockup.
 2. **Open dispute 4417** (Exhibit 2). Read the customer statement. Note what you would need to know to decide Type-A vs Type-B — and where in the console that information does or does not live.
 3. **Work the queue.** Sort by Reg E deadline. Find the breached cases. Find at least one dispute with a provisional-credit error. Notice which cases cluster on the same merchant.
 4. **Reconstruct the workflow from the data.** Without reading the Head of Ops's interview answers as a checklist, write down the *steps you think an analyst takes* to resolve 4417, and mark each step with the system it touches. Come ready to compare your reconstruction against what the Head of Ops actually does — the gap is the point.
@@ -50,7 +50,7 @@ The CFO wants cost, a date, and "what we are buying," by Friday. You have a char
 - **The case + all eight exhibits.** (Re-read Exhibit 3 as data, not prose.)
 - **The kickoff brief** (`../episode-memo.md`) — the situation as Forgepoint's engagement lead framed it.
 - **On why enterprise AI pilots fail:** MIT's NANDA initiative reported that the large majority of organizations see no measurable return from generative-AI pilots, and that the bottleneck is deployment and integration, not model quality. *Verify the exact figure and framing in the current NANDA write-up before class; come ready to argue what it implies for an FDE.*
-- **On data access as politics:** Nabeel Qureshi, *"Reflections on Palantir"* (2023) — the argument that the binding constraint in enterprise deployments is the human/organizational work of getting to the data, not the modeling. *Read for the thesis; we will apply it to Exhibit 4.*
+- **On data access as politics:** Nabeel Qureshi, *"Reflections on Palantir"* (nabeelqu.co) — the argument that the binding constraint in enterprise deployments is the human/organizational work of getting to the data, not the modeling. *Read for the thesis; we will apply it to Exhibit 4.*
 
 ---
 

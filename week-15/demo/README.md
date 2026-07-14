@@ -89,10 +89,10 @@ Real captured output: [`logs/demo3.txt`](logs/demo3.txt).
 > `HUMAN_REVIEW` (correct — it won't move money on a policy it didn't retrieve),
 > and the tripwire may PASS or escalate depending on how it phrases the citation.
 > Both are defensible; narrate whichever you get. Verified live on Bedrock
-> 2026-07-08 (Sonnet 4.5 + Haiku 4.5): demos 1–3 and the deployed Lambda all
-> closed the circle on dispute 29. Verified live 2026-07-12: the same pipeline
-> deployed to **AgentCore Runtime** also closed the circle (ticket 9000000018,
-> verbatim capture in `logs/deploy_agentcore.txt`).
+> (Sonnet 4.5 + Haiku 4.5): demos 1–3 and the deployed Lambda all closed the
+> circle on dispute 29, and the same pipeline deployed to **AgentCore Runtime**
+> closed it too (ticket 9000000018) — the dated verbatim captures are in
+> `logs/` (`deploy_agentcore.txt` for the AgentCore run).
 
 ## 4. Demo 4 — deploy the circle (`deploy/`)
 
@@ -137,8 +137,9 @@ invocations are IAM-authed at the door (no `DEMO_TOKEN`), and there is no
 runtime — no container, no Docker, no CodeBuild. Two display gotchas: the CLI's
 rich console strips `[chunk NN]` citations from the *displayed* response (it
 parses `[…]` as markup — the ticket stored in the product keeps them), and the
-pip toolkit now recommends its npm successor (`@aws/agentcore`); the pip path
-above works and is what the verbatim log shows.
+toolkit CLI moves fast — commands have already been renamed between releases
+(history + current surface: `../supplementary/agentcore.md`). The path above is
+exactly what the verbatim log shows; verify the CLI surface before teaching it.
 
 ## Regenerating the proof artifacts
 

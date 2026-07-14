@@ -57,8 +57,8 @@ python3 mcp_demo.py --live       # defaults to dispute 29
 ```
 200 vs 403 from the real `/api/v1`, a **real** ticket written on dispute 29 (subject
 prefix "Governed-door recommendation"), the `Idempotency-Key` replay proven end to end,
-and the platform's own audit rows via `GET /audit`. A verbatim capture of a real
-`--live` run (2026-07-12, ticket 9000000019) is in `logs/governed_door_live.txt` —
+and the platform's own audit rows via `GET /audit`. A dated verbatim capture of a real
+`--live` run (ticket 9000000019) is in `logs/governed_door_live.txt` —
 that is the output shape you should see. Note: the live seed's ids differ from
 the lab narrative — 29 is the seeded Type-A dispute you saw in W15; 4417 lives in the
 offline mock.

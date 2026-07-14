@@ -31,20 +31,20 @@ The CIO saw a competitor demo an agent that triages disputes and bought a pilot 
 
 ## The room (read this twice)
 
-**The CIO Whitfield — CIO. Our sponsor. Impatient.**
+**Whitfield — CIO. Our sponsor. Impatient.**
 The CIO bought this. The CIO also has a board meeting in six weeks and wants something on a screen for it. Her actual sentence on the sales call was "I don't need a study, I need a demo." She is the reason we're in, and she is the reason the timeline is aggressive. She measures in business outcomes, not architecture. Do not show the CIO a diagram. Show the CIO a number.
 
 **The Head of Ops — Head of Disputes Ops. Skeptic. Owns the 35 analysts.**
 The Head of Ops did not ask for us. The Head of Ops has personally watched **three** automation projects get announced, consume his team's time in "discovery," and ship nothing. He thinks we are the fourth. He is also the single most valuable person in this building, because he is the only one who actually knows how a dispute gets worked — including the parts that aren't in any system. His team runs **shadow spreadsheets** to track things the official tools don't capture. If we don't win the Head of Ops, we will build something articulate and useless. If we do win the Head of Ops, he hands us the real workflow and the engagement is half done. Expect hostility on Monday. It is earned. Do not argue him out of it. Ask him to **show you how he does this today.**
 
-**The CISO Raman — CISO. The gatekeeper. Hasn't spoken yet.**
+**Raman — CISO. The gatekeeper. Hasn't spoken yet.**
 The CISO controls data access. She is not in Monday's kickoff but she is copied on everything, and nothing real happens until she clears it. Bank her as a future veto, not a present problem. (She becomes our Week 14 problem. For now, just know she exists and that "the data is right there, just grab it" is never true at a bank.)
 
-**The data lead Okafor — Data team lead. Overloaded.** Owns the warehouse. Protective of it. We will need him eventually for integration reality. He is not adversarial, just buried.
+**Okafor — Data team lead. Overloaded.** Owns the warehouse. Protective of it. We will need him eventually for integration reality. He is not adversarial, just buried.
 
 ## The trap we are walking into
 
-Here is the thing nobody in that room will say out loud: **nobody can define success.** the CIO wants "faster disputes." The Head of Ops wants us gone. The CISO wants nothing to break. If we let the engagement run on "make it faster," we will build something, demo it, and at the end someone will say "that's not what we meant," and they'll be right, because we never pinned down what *it* was. The number-one way this pilot dies is not a technical failure. It is that we never agreed, in writing, what winning looks like — measurably — and we discover that in week five instead of week one.
+Here is the thing nobody in that room will say out loud: **nobody can define success.** The CIO wants "faster disputes." The Head of Ops wants us gone. The CISO wants nothing to break. If we let the engagement run on "make it faster," we will build something, demo it, and at the end someone will say "that's not what we meant," and they'll be right, because we never pinned down what *it* was. The number-one way this pilot dies is not a technical failure. It is that we never agreed, in writing, what winning looks like — measurably — and we discover that in week five instead of week one.
 
 Our job in Week 13 is not to build anything. It is to leave kickoff with a **charter**: the real workflow extracted from the Head of Ops (shadow spreadsheets and all), a stakeholder map that names every person who can say no, success criteria written as **measurable, eval-anchored** acceptance tests instead of adjectives, an honest inventory of every system we'll have to integrate with, and a `DECISIONS.md` that records why we chose what we chose so that in week five nobody can rewrite history.
 

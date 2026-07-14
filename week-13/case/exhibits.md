@@ -15,27 +15,27 @@ note: "Tables reflect the live Meridian platform schema and seed data (platform/
                         │  "a number, by Friday"     │
                         └─────────────┬─────────────┘
                                       │ pressure
-                ┌─────────────────────┼──────────────────────┐
+                ┌─────────────────────┼───────────────────────┐
                 │                     │                       │
-      ┌─────────▼─────────┐  ┌────────▼────────┐    ┌─────────▼─────────┐
-      │ the CIO Whitfield    │  │ the CISO Raman     │    │ (Finance / Risk)  │
-      │ CIO — SPONSOR     │  │ CISO — GATEKEEPR│    │                   │
-      │ bought the pilot  │  │ controls data   │    └───────────────────┘
-      │ wants a demo      │  │ access          │
-      └─────────┬─────────┘  └─────────────────┘
+      ┌─────────▼─────────┐  ┌────────▼──────────┐  ┌─────────▼─────────┐
+      │ Whitfield         │  │ Raman             │  │ (Finance / Risk)  │
+      │ CIO — SPONSOR     │  │ CISO — GATEKEEPER │  │                   │
+      │ bought the pilot  │  │ controls data     │  └───────────────────┘
+      │ wants a demo      │  │ access            │
+      └─────────┬─────────┘  └───────────────────┘
                 │ sponsors
       ┌─────────▼─────────┐        ┌───────────────────┐
-      │ the Head of Ops       │        │ the data lead Okafor        │
+      │ the Head of Ops   │        │ Okafor            │
       │ Head, Disputes Ops│        │ Data team lead    │
       │ owns 35 analysts  │        │ owns warehouse    │
       │ SKEPTIC           │        │ overloaded        │
       └─────────┬─────────┘        └───────────────────┘
                 │ manages
-      ┌─────────▼──────────────────────────┐
-      │ 35 dispute analysts (incl. The senior analyst)   │
-      │ ~600 open disputes/day · 24-min AHT │
-      │ keep SHADOW SPREADSHEETS            │
-      └────────────────────────────────────┘
+      ┌─────────▼───────────────────────────────┐
+      │ 35 dispute analysts (incl. the senior)  │
+      │ ~600 open disputes/day · 24-min AHT     │
+      │ keep SHADOW SPREADSHEETS                │
+      └─────────────────────────────────────────┘
 ```
 
 **Power map (who can actually say no).** Formal authority runs top-down through the CIO. *Effective* veto power does not:
@@ -106,7 +106,7 @@ Every system the agent must eventually touch. Note the split between **technical
 | System | Data it holds | Protocol | Owner | Tech difficulty | Political difficulty | Identity question |
 |---|---|---|---|---|---|---|
 | **Core banking** (mainframe + REST) | transactions, dispute records | REST / JSON | **the CISO (CISO gate)** | 2 / 5 | **5 / 5** | agent must act *as* the analyst (OBO) |
-| **Microsoft Entra ID** | identity — who is asking | OIDC / OAuth2 | the CISO | 3 / 5 | 4 / 5 | does the agent get its *own* identity? |
+| **Identity provider** (SSO / OIDC) | identity — who is asking | OIDC / OAuth2 | the CISO | 3 / 5 | 4 / 5 | does the agent get its *own* identity? |
 | **ServiceNow** (ticketing) | tickets; duplicate disputes | REST / JSON | Ops IT | 3 / 5 | 2 / 5 | service account, per-user scope later |
 | **SharePoint** (policy KB) | Reg E / GLBA policy docs | Graph API / export | Compliance | 2 / 5 | 2 / 5 | read-only |
 | **Data warehouse** (Azure) | 18 months of history | SQL / PostgREST | **the data lead (overloaded)** | 4 / 5 | 3 / 5 | read-only role |

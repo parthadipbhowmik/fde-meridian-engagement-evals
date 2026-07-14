@@ -13,7 +13,7 @@ classification: "For classroom discussion only. Meridian Bank and Forgepoint AI 
 
 At 8:58 on Monday morning, two minutes before the kickoff call, the Forgepoint forward-deployed engineering team had a signed pilot, a sponsor who wanted a demo in four weeks, an operations head who did not want them in the building, and no definition of the word that the entire engagement would be graded on: *success*.
 
-The contract said "payment-disputes automation pilot, Meridian Bank." It did not say what the pilot had to *do* to earn the renewal that sat behind it — a renewal worth roughly ten times the pilot. Elena Duarte, the Forgepoint engagement lead, had been blunt in her brief on Friday: three people inside Meridian could kill this, and two of them had not yet decided whether they wanted Forgepoint there at all. The job this week, she had written, was not to build anything. It was to walk out of kickoff with a charter — a document that said, in writing and in numbers, what the team was being paid to accomplish. "This is the week," she wrote, "that decides whether the other six matter."
+The contract said "payment-disputes automation pilot, Meridian Bank." It did not say what the pilot had to *do* to earn the renewal that sat behind it — a renewal worth roughly ten times the pilot. Elena Duarte, the Forgepoint lead forward-deployed engineer, had been blunt in her brief on Friday: three people inside Meridian could kill this, and two of them had not yet decided whether they wanted Forgepoint there at all. The job this week, she had written, was not to build anything. It was to walk out of kickoff with a charter — a document that said, in writing and in numbers, what the team was being paid to accomplish. "This is the week," she wrote, "that decides whether the other six matter."
 
 What made that hard was not the technology. It was that the three people who would judge the pilot wanted three different, partially incompatible things, and only one of them would say so out loud.
 
@@ -29,13 +29,13 @@ It is worth being precise about what "disputes" means here, because the word hid
 
 ## The room
 
-**The CIO Whitfield, CIO,** is the sponsor. She bought this, and she is impatient. She has a board meeting in six weeks and wants something on a screen for it; her exact words on the sales call were, "I don't need a study, I need a demo." She measures in business outcomes, not architecture. She is the reason Forgepoint is in the door and the reason the timeline is aggressive.
+**Whitfield, the CIO,** is the sponsor. She bought this, and she is impatient. She has a board meeting in six weeks and wants something on a screen for it; her exact words on the sales call were, "I don't need a study, I need a demo." She measures in business outcomes, not architecture. She is the reason Forgepoint is in the door and the reason the timeline is aggressive.
 
 **The Head of Ops, Head of Disputes Operations,** owns the thirty-five analysts. The Head of Ops did not ask for Forgepoint. He has personally watched three automation projects get announced, consume his team's time in "discovery," and ship nothing useful: the first built a dashboard no one requested; the second vanished after six weeks of meetings; the third shipped something that could not reliably tell a Type-A dispute (card fraud or unauthorized use) from a Type-B (a merchant or quality complaint) — which meant it was confidently wrong, and his analysts had to clean up after it. He assumes Forgepoint is the fourth. He is also the single most valuable person in the building, because he is the only one who knows how a dispute actually gets worked — including the parts that live in no system.
 
-**The CISO Raman, CISO,** controls data access. She was not on Monday's call, but she is copied on everything, and nothing touches real customer data until her controls review passes. At a bank, "the data is right there, just grab it" is never true.
+**Raman, the CISO,** controls data access. She was not on Monday's call, but she is copied on everything, and nothing touches real customer data until her controls review passes. At a bank, "the data is right there, just grab it" is never true.
 
-**The data lead Okafor, Data team lead,** owns the warehouse. He is not adversarial, just buried, and protective of the one system everyone wants something from.
+**Okafor, the data team lead,** owns the warehouse. He is not adversarial, just buried, and protective of the one system everyone wants something from.
 
 And offstage, a **CFO** whose board presentation is the reason the timeline exists at all.
 

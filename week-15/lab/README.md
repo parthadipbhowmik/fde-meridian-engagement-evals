@@ -35,8 +35,8 @@ export AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... AWS_DEFAULT_REGION=us-eas
 python3 demo1_primitives.py               # live Bedrock smoke test
 ```
 
-**The two facts about our Bedrock account** (they will bite you if you skip this):
-1. **Streaming only.** The account's AWS permission policy (IAM) allows `InvokeModelWithResponseStream`, not plain
+**Two facts about restrictive Bedrock environments** (they will bite you if you skip this):
+1. **Streaming only.** Enterprise IAM policies often allow `InvokeModelWithResponseStream`, not plain
    `InvokeModel`. Always use `Runner.run_streamed(...)` (Agents SDK) / `streaming=True`
    (Strands) / `converse_stream` (boto3). A non-streamed call = AccessDenied.
 2. **`litellm.modify_params = True`** before any Agents SDK run. Bedrock rejects requests
@@ -44,8 +44,8 @@ python3 demo1_primitives.py               # live Bedrock smoke test
    this only when you opt in. (This is the cross-provider "last 5%" from class.)
 
 Models: `MODEL_FAST` = Claude Haiku 4.5 (default everywhere), `MODEL_SMART` = Claude
-Sonnet 4.5 (the money step only). Sonnet 5 is pending enablement on the account — treat it
-as a config swap later, not a requirement.
+Sonnet 4.5 (the money step only). A newer/smarter model is a one-line `.env` swap
+(`MODEL_SMART`), never a code change — that's the routing seam working.
 
 **$0 path:** every task below has a `--mock` route; the mock brain **stays your CI brain**
 even if you also wire Bedrock. CI must never depend on a cloud key.
@@ -124,7 +124,7 @@ $0 mock division, lower spend breaks ties) — routing *is* your budget.
   on your own AWS account — `../demo/deploy/agentcore/` has the ready `app.py` +
   `requirements.txt`; the sequence is `agentcore configure -dt direct_code_deploy` →
   `agentcore deploy` → `agentcore invoke '{"dispute_id": 29}'` → `agentcore destroy`
-  (**no container, no CodeBuild/ECR** — this exact agent deployed live on 2026-07-12;
+  (**no container, no CodeBuild/ECR** — this exact agent deployed live; dated
   verbatim proof log: `../demo/logs/deploy_agentcore.txt`). Submit the invoke output +
   the destroy line, and one paragraph on when Meridian graduates from Lambda.
 
