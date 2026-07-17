@@ -28,3 +28,12 @@ post-deploy card. Everything runs from `course/week-15/demo/`.
 - [ ] does `--mock` still pass? Yes → the problem is environmental (creds/IAM/region),
       not your code. Walk the "Deployment issues" list in `DEPLOY_IT_YOURSELF.md`.
 - [ ] never debug live under time pressure — fall back to `--mock` and move on.
+
+## What the take-home deploy costs (so nobody is surprised)
+
+A full deploy → invoke → teardown run on your own AWS account costs **cents**:
+one small Lambda (free tier: 1M requests/month), a handful of Bedrock tokens on
+the fast model (~$0.01–0.05 per invoke run), and nothing idle if you tear down
+(`./teardown.sh` — always). No paid tier is required. If you skip the cloud
+entirely, `--mock` runs the identical pipeline for $0 and counts at the
+milestone floor.
