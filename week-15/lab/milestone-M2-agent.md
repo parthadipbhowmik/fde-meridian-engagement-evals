@@ -66,8 +66,22 @@ and anything you deliberately deferred. The history is part of the grade.
 
 **The gate**
 - [ ] Smoke eval (≥20 cases) with `--min-pass 0.9` wired as a **required CI check** on
-      PRs, running the **mock brain**; one green run linked or screenshotted
+      PRs, running the **mock brain**; one green run linked or screenshotted. The
+      learner repo ships this working (`.github/workflows/eval-gate.yml` runs on every
+      PR of your fork) — your job is to keep it green, or adapt it to your own package.
 - [ ] `pytest` green (≥1 test per guardrail + 1 pipeline test)
+
+**The deploy ladder (floor = local; live = your own AWS account)**
+- [ ] Walk the AgentCore Runtime ladder in `demo/deploy/agentcore/`: run the same
+      pipeline locally first (the 3-line `BedrockAgentCoreApp` wrapper serving
+      `POST /invocations` — that folder's README walks the $0 path), and check your
+      run against the verbatim reference log `demo/logs/deploy_agentcore.txt`.
+      On your own AWS account, the live ladder is
+      `agentcore configure -dt direct_code_deploy` → `agentcore deploy` →
+      `agentcore invoke '{"dispute_id": 29}'` → `agentcore destroy`
+      (or `make agentcore-deploy / agentcore-invoke / agentcore-destroy`).
+      Evidence: your local capture — or live invoke output + destroy line — in
+      `m2/evidence/agentcore.txt`
 
 **Observability**
 - [ ] A full run is reconstructable after the fact: SDK tracing on, or printed spans
@@ -90,12 +104,10 @@ and anything you deliberately deferred. The history is part of the grade.
 - [ ] **Deployed circle:** `deploy.sh` on your own AWS account → `invoke.sh` →
       Ops Console screenshot → **teardown.sh, stated explicitly in the submission**
       (an un-torn-down deploy costs the tier)
-- [ ] **AgentCore deploy (verified path, run on your own account):** run
-      `demo/README.md` §4b — `agentcore configure -dt direct_code_deploy` →
-      `agentcore deploy` → `agentcore invoke '{"dispute_id": 29}'` →
-      `agentcore destroy` (no container/CodeBuild/ECR; the reference proof log is
-      `demo/logs/deploy_agentcore.txt`) — submit invoke output + destroy line + one
-      paragraph on Meridian's Lambda→AgentCore graduation trigger
+- [ ] **AgentCore deploy, live (your own account):** the floor's ladder run for real —
+      `agentcore deploy` → `agentcore invoke '{"dispute_id": 29}'` → `agentcore destroy`
+      (no container/CodeBuild/ECR; direct code deploy) — submit invoke output + destroy
+      line + one paragraph on Meridian's Lambda→AgentCore graduation trigger
 - [ ] **Guardrail depth:** a third guardrail with a written failure-mode analysis
       (trigger → action → prevented event), e.g. the deadline-table check
 - [ ] **Leaderboard entry:** hidden-eval submission inside the $5 cumulative budget
@@ -123,7 +135,21 @@ floor + 2 Builder boxes = Builder; Builder + 2 Architect boxes = Architect.
 
 ## Submission
 
-Push to your repo and post the 5-line update in your pod channel:
+One pull request per milestone — the production loop is the graded loop:
+
+```bash
+git checkout -b m2-build            # if you didn't branch at the start, branch now
+make verify                         # local green first, always
+git push -u origin m2-build
+gh pr create --title "M2: agent pipeline" \
+  --body "Floor complete — evidence in capstone/M2-build/. Tier claimed: <Operator|Builder|Architect>"
+```
+
+The eval gate must be green on the PR — that green check **is** your CI-gate
+evidence for the floor. Merge it yourself once green; the merged PR link is what
+you submit.
+
+Then post the 5-line update in your pod channel:
 1. Mock run: `RECOMMENDATION:` line · 2. The guardrail you're most confident in ·
-3. Your ticket id in the Ops Console · 4. CI gate status link · 5. One open question
-for office hours.
+3. Your ticket id in the Ops Console · 4. The merged PR link (gate green) · 5. One
+open question for office hours.

@@ -94,6 +94,23 @@ deliberately deferred. The history is part of the grade.
 
 ---
 
+## Submission
+
+The final pull request closes the engagement:
+
+```bash
+git checkout -b m4-prove
+make verify && make golden          # smoke green + the 150-case gate, mock
+git push -u origin m4-prove
+gh pr create --title "M4: proof kit + handover" \
+  --body "Gate green incl. ADV-* — run committed as capstone/M4-prove/gate-run.txt. Tier claimed: <Operator|Builder|Architect>"
+```
+
+The smoke gate must be green on the PR; the full golden run is committed as
+evidence (`gate-run.txt`). Merge when green — the merged repo is the dossier a
+grader clones. Then post the pod update: gate link, dashboard artifact, RCA
+title, one handover question.
+
 ## What "done" looks like (the acceptance test)
 
 A grader (or the client's engineer) can: clone your repo → run the mock gate and see it

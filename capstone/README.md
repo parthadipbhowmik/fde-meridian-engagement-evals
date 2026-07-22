@@ -32,9 +32,26 @@ Your agent integrates against the live **Meridian Bank** platform (credentials i
 separately). Set `MERIDIAN_BASE_URL` to the hosted API, or run the local fallback
 (`platform/db` Docker) for the $0/offline path. Same contract either way.
 
+## How milestones land — one PR each
+
+Every milestone is one branch and one pull request on your fork, merged only when
+the CI eval gate is green — the same loop production teams run:
+
+```bash
+git checkout -b m2-build                 # m0-charter, m1-sow-arch, m2-build, m3-integrate, m4-prove
+make verify                              # green before you push, always
+git push -u origin m2-build
+gh pr create --title "M2: agent pipeline" --body "evidence in capstone/M2-build/"
+```
+
+The merged-PR trail is your delivery history — graders and interviewers read it.
+
 ## Working with an AI pair
 
 You are encouraged to use **Claude Code** or **Codex** for ideation, scaffolding, and
 debugging throughout. The skill being graded is FDE judgment (scope, evals, trust
 boundaries), not typing speed. Use the tools the way a real FDE does, and keep your
-DECISIONS.md honest about what you chose and why.
+DECISIONS.md honest about what you chose and why. `AGENTS.md` (here and at the repo
+root) is the contract your assistant should load first: what it may scaffold, what
+stays human-authored, and the gates that arbitrate. The CI eval gate decides merges —
+an assistant that can't keep it green isn't helping.

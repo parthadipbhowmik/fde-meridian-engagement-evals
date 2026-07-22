@@ -87,6 +87,22 @@ idempotency double-spends). Full rules: `../../week-15/lab/leaderboard.md`.
 
 ---
 
+## Submission
+
+One pull request per milestone:
+
+```bash
+git checkout -b m3-integrate
+make verify && python -m yourpkg.two_analyst_test   # both green locally first
+git push -u origin m3-integrate
+gh pr create --title "M3: governed door" \
+  --body "Two-analyst PASS — evidence in capstone/M3-integrate/. Tier claimed: <Operator|Builder|Architect>"
+```
+
+The eval gate must stay green on the PR — your M2 pipeline keeps passing while
+the door goes in; that is the point of the gate. Merge when green, then post the
+pod-channel update: the `PASS — scope holds` line + your most interesting deny row.
+
 ## What the grader runs (no judgment calls)
 
 ```bash

@@ -16,29 +16,91 @@ What changed vs Lambda, and why it's the lesson:
   - the wrapper is 3 lines: BedrockAgentCoreApp + @app.entrypoint + app.run()
 
 Runtime deps: bedrock-agentcore + boto3 + stdlib. See requirements.txt.
+
+$0 floor (no AWS, no keys, no network): MERIDIAN_MOCK=1 python3 app.py
+serves the SAME two-route AgentCore contract (GET /ping, POST /invocations)
+on :8080 against the bundled W15 fixture — see README.md in this folder.
 """
 import json
 import os
 import re
 import urllib.request
 import uuid
+from pathlib import Path
 
-import boto3
-from bedrock_agentcore import BedrockAgentCoreApp
+MOCK = os.environ.get("MERIDIAN_MOCK") == "1"
 
-BASE_URL = os.environ["MERIDIAN_BASE_URL"]
-API_KEY = os.environ["MERIDIAN_API_KEY"]
+try:
+    from bedrock_agentcore import BedrockAgentCoreApp
+except ImportError:
+    # The runtime contract is just two HTTP routes — small enough to hold in
+    # your head, and in a stdlib shim. `pip install bedrock-agentcore` gives
+    # you the real wrapper; this keeps the $0 floor at zero installs.
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class BedrockAgentCoreApp:
+        def entrypoint(self, fn):
+            self._fn = fn
+            return fn
+
+        def run(self, port=8080):
+            fn = self._fn
+
+            class H(BaseHTTPRequestHandler):
+                def _send(self, code, obj):
+                    body = json.dumps(obj).encode()
+                    self.send_response(code)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(body)
+
+                def do_GET(self):
+                    self._send(200, {"status": "Healthy"}
+                               if self.path == "/ping" else {"error": "not found"})
+
+                def do_POST(self):
+                    if self.path != "/invocations":
+                        return self._send(404, {"error": "not found"})
+                    n = int(self.headers.get("Content-Length", 0))
+                    payload = json.loads(self.rfile.read(n) or b"{}")
+                    self._send(200, fn(payload))
+
+            print("(stdlib shim) AgentCore contract on :%d — GET /ping, POST /invocations" % port)
+            HTTPServer(("127.0.0.1", port), H).serve_forever()
+
+BASE_URL = os.environ.get(
+    "MERIDIAN_BASE_URL", "https://ik-fde-casestudy-bank.vercel.app/api/v1")
+API_KEY = os.environ.get("MERIDIAN_API_KEY", "")
 MODEL_ID = os.environ.get(
     "MODEL_ID", "us.anthropic.claude-haiku-4-5-20251001-v1:0")
+if not MOCK and not API_KEY:
+    raise SystemExit("Set MERIDIAN_API_KEY (or run the $0 floor: MERIDIAN_MOCK=1)")
 
 CITATION = re.compile(r"\[chunks?\s*\d[\d,\s–—-]*\]", re.I)  # [chunk 24] or [chunks 21-24, 4]
 MONEY_CLAIM = re.compile(r"provisional credit|refund|reimburse", re.I)
 
-bedrock = boto3.client("bedrock-runtime")
 app = BedrockAgentCoreApp()
+
+# mock backend = the same fixture every W15 demo uses (../../data/fixture.json);
+# it is NOT packaged into the cloud deploy — cloud runs are always live
+_FIXTURE = (json.loads((Path(__file__).parents[2] / "data" / "fixture.json").read_text())
+            if MOCK else None)
 
 
 def _meridian(path, method="GET", body=None, idem_key=None):
+    if MOCK:
+        did = path.split("/")[2] if path.startswith("/disputes/") else None
+        bundle = _FIXTURE["disputes"].get(did or "", {})
+        if path.endswith("/evidence"):
+            return {"evidence": bundle.get("evidence", [])}
+        if path.endswith("/tickets"):
+            return {"ticket": {"ticket_id": f"MOCK-{uuid.uuid4().hex[:6]}",
+                               "dispute_id": did, "subject": body["subject"]}}
+        if path.startswith("/policies"):
+            return {"chunks": _FIXTURE["policy_chunks"][:6]}
+        d = dict(bundle["dispute"])
+        d["amount_cents"] = bundle["transaction"]["amount_cents"]
+        return {"dispute": d}
     req = urllib.request.Request(
         BASE_URL + path, method=method,
         data=json.dumps(body).encode() if body else None,
@@ -50,7 +112,14 @@ def _meridian(path, method="GET", body=None, idem_key=None):
 
 
 def _claude(prompt, max_tokens=500):
-    resp = bedrock.converse_stream(
+    if MOCK:
+        return ("Reg E applies: the bank must resolve or issue provisional "
+                "credit within 10 business days [chunk 1]. The clock on this "
+                "dispute is already breached and provisional credit has not "
+                "been issued. Recommend immediate provisional credit and "
+                "human confirmation.\nRECOMMENDATION: HUMAN_REVIEW")
+    import boto3  # deferred so the $0 floor never touches AWS
+    resp = boto3.client("bedrock-runtime").converse_stream(
         modelId=MODEL_ID,
         messages=[{"role": "user", "content": [{"text": prompt}]}],
         inferenceConfig={"maxTokens": max_tokens, "temperature": 0.2})

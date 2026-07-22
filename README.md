@@ -27,11 +27,35 @@ the instructor (one per learner, scoped like a real analyst's).
 ## Quickstart (10 minutes, no cloud)
 
 ```bash
-git clone <this repo> && cd ik-fde-meridian-engagement
+gh repo fork InfinitelyAsymptotic/ik-fde-meridian-engagement --clone
+cd ik-fde-meridian-engagement
 pip install -r requirements.txt && pip install -e agent/
 make verify                      # toolchain + data + platform reachability
 cd week-15/demo && python3 demo2_pipeline.py --mock   # the whole game, offline
 ```
+
+(No `gh` yet? Plain `git clone` works — but the fork-and-PR loop below is the
+graded workflow, and the GitHub CLI is how the industry drives it:
+https://cli.github.com)
+
+## How work lands: the PR loop
+
+Every milestone is one branch and one pull request on YOUR fork — the same
+loop you'd run on any production team:
+
+```bash
+git checkout -b m2-build           # one branch per milestone (m0-charter … m4-prove)
+# … build, with your AI pair — see AGENTS.md …
+make verify                        # green before you push, always
+git add -A && git commit -m "M2: triage→evidence→policy pipeline + guardrails"
+git push -u origin m2-build
+gh pr create --title "M2: agent pipeline" --body "evidence in capstone/M2-build/"
+```
+
+This repo ships a **live CI gate** (`.github/workflows/eval-gate.yml`): every
+PR runs the smoke eval on the mock brain ($0, deterministic) plus the unit
+tests, and a red gate blocks the merge. Merge when green; the merged-PR trail
+is your delivery history — interviewers read it.
 
 ## Week map
 
@@ -62,9 +86,12 @@ build is measured against (and the engine of the 150-case golden suite:
 ## Work with an AI pair
 
 Use Claude Code / Codex / Cursor throughout — for scaffolding, debugging, and
-explaining unfamiliar code. That is how FDEs actually work. Two habits: make
-the AI cite the file it changed (review every diff), and keep your DECISIONS.md
-in `capstone/` — the judgment stays yours.
+explaining unfamiliar code. That is how FDEs actually work. **`AGENTS.md` is
+the contract**: it gives your assistant the repo map, the hard invariants
+(mock floor, no keys in git, judgment stays human), and the commands to verify
+with — point your tool at it first. Two habits: make the AI cite the file it
+changed (review every diff), and keep your DECISIONS.md in `capstone/` — the
+judgment stays yours.
 
 ## Repo hygiene
 

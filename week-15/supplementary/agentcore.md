@@ -123,6 +123,64 @@ idle deployments. Note how that directly answers the W14 cost-hazard lesson
 (idle burn), and note what it does *not* cover: model tokens are billed
 separately by Bedrock.
 
+### 3b. Memory — you already deployed one
+
+Look back at the capture: before the runtime existed, the toolkit created a
+short-term memory resource —
+
+```text
+Creating new STM-only memory...
+Created memory: meridian_triage_mem-tgHNJ3Ag5Q
+```
+
+That resource is the managed answer to "the customer already called twice
+about this dispute." Our triage agent is stateless per invocation; with
+Memory, each run *records* what happened and the next run *retrieves* it —
+across restarts, across analysts' sessions, with no vector store of ours:
+
+```python
+import boto3
+from datetime import datetime, timezone
+
+mem = boto3.client("bedrock-agentcore")   # DATA plane (not -control)
+MEMORY_ID = "meridian_triage_mem-tgHNJ3Ag5Q"   # printed by `agentcore deploy`
+
+# invocation 1 — record what the agent concluded about dispute 29
+mem.create_event(
+    memoryId=MEMORY_ID, actorId="analyst-jason", sessionId="dispute-29",
+    eventTimestamp=datetime.now(timezone.utc),
+    payload=[{"conversational": {
+        "role": "ASSISTANT",
+        "content": {"text": "Dispute 29: Reg E clock open, no provisional "
+                            "credit issued; recommended HUMAN_REVIEW."}}}])
+
+# invocation 2 (later, another session) — pull the prior context back
+events = mem.list_events(memoryId=MEMORY_ID, actorId="analyst-jason",
+                         sessionId="dispute-29")["events"]
+```
+
+Runs on **your own account** (data-plane `bedrock-agentcore:CreateEvent` /
+`ListEvents` on the memory the deploy created), or on the IK shared account
+while its AWS Lab is **started** from the Lab Control Panel — stopped labs
+fail closed with an explicit IAM deny; see
+`../demo/deploy/agentcore/README.md`, "IK shared account status."
+
+### 3c. Observability — where the spans went
+
+The deploy also wired OTel delivery. After an invoke, the evidence trail is:
+
+```bash
+aws logs tail /aws/bedrock-agentcore/runtimes/<runtime-id>-DEFAULT \
+  --log-stream-name-prefix "<date>/[runtime-logs" --follow
+aws logs tail /aws/bedrock-agentcore/runtimes/<runtime-id>-DEFAULT \
+  --log-stream-names "otel-rt-logs" --since 1h
+```
+
+plus the GenAI Observability dashboard the deploy prints
+(`https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core`;
+first traces take ~10 min). W17 treats this as the auditor's view —
+`course/week-17/lab/agentcore_observability.md`.
+
 ## 4. Lambda vs AgentCore Runtime — the decision an FDE defends
 
 | Dimension | Lambda (demo 4) | AgentCore Runtime |

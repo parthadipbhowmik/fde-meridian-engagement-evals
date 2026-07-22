@@ -1,0 +1,26 @@
+# CI eval gate — the merge button is a test.
+# Every PR runs the smoke eval (mock brain, $0, deterministic) + unit tests;
+# a red gate blocks the merge. That rule IS the W15 lesson — keep cloud keys
+# out of CI. W17 layers the deploy gate on top: golden 150 + ADV-* cases
+# (see week-17/lab/milestone-M4-capstone.md).
+name: eval-gate
+on:
+  pull_request:
+jobs:
+  smoke-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test deps (mock path needs nothing else)
+        run: pip install pytest
+      - name: Smoke eval gate (mock brain — no key needed)
+        working-directory: agent
+        run: |
+          PYTHONPATH=src python3 -m meridian_agent eval \
+            --suite smoke --disputes 1-20 --min-pass 0.9 --mock
+      - name: Unit tests
+        working-directory: agent
+        run: PYTHONPATH=src python3 -m pytest -q
